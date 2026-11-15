@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy — Nonith Rao</title>
+  <meta name="description" content="How this portfolio uses basic visit analytics.">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141414; color: #ededed; font: 17px/1.7 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 52px 24px 80px; }
+    a { color: #ffad6b; text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid #ffad6b; outline-offset: 5px; }
+    h1 { line-height: 1.15; font-size: clamp(2.3rem, 7vw, 3.4rem); margin: 36px 0 16px; }
+    h2 { font-size: 1.2rem; margin-top: 32px; }
+    p, li { color: #c9c9c9; }
+    .updated { font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="/">← Back to portfolio</a>
+  <h1>Privacy &amp; visit analytics</h1>
+  <p class="updated">Updated 15 November 2026</p>
+  <p>I use basic visit analytics to understand whether people open this portfolio, including links shared with job applications.</p>
+  <h2>What a visit records</h2>
+  <p>A visit record contains the time, page viewed, portfolio label, an optional application reference from the link, an approximate city, region and country, and a random ID for that event. The reference helps distinguish links shared with different applications; it does not identify who opened one.</p>
+  <p>Location is estimated from network information supplied by Vercel. It may be missing or inaccurate, especially with VPNs or company networks. This site does not request GPS access or collect precise coordinates.</p>
+  <h2>How collection works</h2>
+  <p>A page view is sent after the tab has been visible for two seconds, including time spent loading. Reloading may create another view. The tracker uses no analytics cookies, browser storage or persistent visitor ID, and does not save your IP address, browser user agent or full URL in the visit table.</p>
+  <p>The tracker honors browser Do Not Track and Global Privacy Control signals. Known automated visitors are filtered, but a recorded visit is not proof that a particular person read my application.</p>
+  <h2>Where the data goes</h2>
+  <p>Vercel handles website requests, and visit records are stored privately in Supabase for me to review. Records are retained until I delete them. The analytics service temporarily uses salted hashes of IP addresses in server memory to limit repeated requests; these counters reset each minute.</p>
+  <p>Hosting providers may separately process request information, including IP addresses, in their own systems. Some portfolio pages load Google Fonts or embedded Figma content, which can also receive network information when loaded. Their privacy practices apply to those requests.</p>
+  <h2>Contact</h2>
+  <p>For privacy questions, email <a href="mailto:nonithrao@icloud.com">nonithrao@icloud.com</a>.</p>
+</main>
+<script src="/visits.js" defer></script>
+</body>
+</html>

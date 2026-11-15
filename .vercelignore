@@ -1,0 +1,6 @@
+# Deployment-only exclusion: keep developer notes, SQL and tests off the site.
+.DS_Store
+**/.DS_Store
+/tests
+/supabase
+/ANALYTICS.md

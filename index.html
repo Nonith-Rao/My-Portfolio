@@ -4,493 +4,770 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nonith's Portfolio</title>
-    <meta name="description" content="Nonith Rao: product and visual designer. Website design, Amazon Brand Stores, graphic design and AI/ML.">
-    <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+    <title>Nonith Rao · UI/UX Designer &amp; AI/ML Engineer</title>
+    <meta name="description" content="Nonith Rao: UI/UX design, AI model training and development. Design work for MOSS, DailyMonk and iCosmétiques, plus SvgForge, a live AI render engine, and the AI tools behind it.">
+    <meta property="og:title" content="Nonith Rao · UI/UX Designer & AI/ML Engineer">
+    <meta property="og:description" content="Design work for brands, then the products I build, including SvgForge, a live AI render engine.">
+    <meta name="theme-color" content="#0a0a0b">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f4f4f5'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%230b0d12'%3EN%3C/text%3E%3C/svg%3E">
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/svgforge/chat/chat.css?v=autoplay3">
+    <script src="assets/svgforge/chat/chat.js?v=autoplay3" defer></script>
     <script src="/visits.js?v=1b82b18d1867" defer></script>
 </head>
 
-<body class="is-loading">
+<body>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <div class="cursor-wrapper">
-        <div class="liquid-cursor"></div>
+    <!-- BACKGROUND: soft drifting glows, a light that follows the pointer, and grain -->
+    <div class="bg" aria-hidden="true">
+        <div class="bg-glow g1"></div>
+        <div class="bg-glow g2"></div>
+        <div class="bg-glow g3"></div>
+        <div class="bg-sf"></div>
+        <div class="bg-spot"></div>
+        <div class="bg-grain"></div>
     </div>
 
-    <!-- BACKGROUND: hazeglow gradient (seed 2888266082) rebuilt in CSS -->
-    <div class="haze" aria-hidden="true">
-        <div class="haze-layer">
-            <div class="haze-mesh"></div>
+    <!-- TOP BAR -->
+    <header class="nav">
+        <div class="wrap nav-inner">
+            <a class="brand" href="#hero">Nonith Rao</a>
+            <nav class="nav-links" aria-label="Sections">
+                <a href="#design">Design</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#about">About</a>
+            </nav>
+            <a class="btn btn-light btn-sm" href="mailto:nonithrao@icloud.com">Email me</a>
         </div>
-        <div class="haze-layer haze-refract">
-            <div class="haze-shift">
-                <div class="haze-mesh"></div>
-            </div>
-        </div>
-        <div class="haze-glass"></div>
-        <div class="haze-grain"></div>
-    </div>
-
-    <div id="loader">
-        <!-- dimmed copy of the background so the loader stays opaque but keeps the gradient look -->
-        <div class="haze loader-haze" aria-hidden="true">
-            <div class="haze-layer">
-                <div class="haze-mesh"></div>
-            </div>
-            <div class="haze-layer haze-refract">
-                <div class="haze-shift">
-                    <div class="haze-mesh"></div>
-                </div>
-            </div>
-            <div class="haze-glass"></div>
-            <div class="haze-grain"></div>
-        </div>
-        <div class="loading-wrapper">
-            <div class="loading-text">LOADING...</div>
-            <div class="loading-bar">
-                <div class="loading-fill" id="loading-fill"></div>
-            </div>
-            <div class="loading-subtext">OPENING PORTFOLIO</div>
-        </div>
-    </div>
-
-    <header class="tech-top-box" id="hud">
-        <div class="tech-box-base"></div>
-        <div class="tech-box-inner"></div>
-        <div class="tech-content">
-            <div class="box-left">
-                <span id="real-date">YYYY.MM.DD</span>
-                <span id="real-time">00:00:00</span>
-            </div>
-            <div class="box-center">
-                <h2 id="current-section">NONITH RAO</h2>
-            </div>
-            <div class="box-right">
-                <a class="hud-link" href="#about">ABOUT ME</a>
-            </div>
-        </div>
+        <span class="progress" aria-hidden="true"><i></i></span>
     </header>
 
-    <main>
+    <main id="main">
 
-        <!-- HERO -->
-        <section id="home" class="hero" data-title="NONITH RAO">
-            <div class="hero-text">
-                <h2 class="name-title">Nonith's</h2>
-                <h1 class="main-title">PORTFOLIO</h1>
-                <p class="hero-sub">Product &amp; Visual Designer · AI/ML Engineer</p>
-            </div>
-            <a class="scroll-cue" href="#web">SCROLL ↓</a>
-        </section>
-
-        <!-- 01 · WEBSITE DESIGN -->
-        <section id="web" class="section" data-title="WEBSITE DESIGN">
-            <header class="section-head reveal">
-                <span class="section-index">01</span>
-                <h2>Website Design</h2>
-                <p>Figma website designs, Amazon Brand Stores and e-commerce banners.</p>
-            </header>
-
-            <!-- FIGMA DESIGNS: one canvas card per brand, with live site + Figma links -->
-            <div id="figma" class="figma-showcase reveal" data-title="FIGMA DESIGNS">
-                <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-                    <symbol id="figma-logo" viewBox="0 0 38 57">
-                        <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5z" />
-                        <path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19V0z" />
-                        <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5z" />
-                        <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" />
-                        <path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" />
-                    </symbol>
-                </svg>
-
-                <div class="figma-showcase-head">
-                    <svg class="figma-mark" aria-hidden="true"><use href="#figma-logo" /></svg>
-                    <div>
-                        <h3>Figma Designs</h3>
-                        <p>Live design files, and the websites they shipped to.</p>
+        <!-- HERO: fluted-glass gradient in ash, white and black, rebuilt in CSS -->
+        <section class="hero" id="hero">
+            <div class="haze" aria-hidden="true">
+                <div class="haze-layer">
+                    <div class="haze-mesh"></div>
+                </div>
+                <div class="haze-layer haze-refract">
+                    <div class="haze-shift">
+                        <div class="haze-mesh"></div>
                     </div>
                 </div>
+                <div class="haze-glass"></div>
+                <div class="haze-grain"></div>
+            </div>
+            <div class="wrap hero-inner">
+                <h1>I design products, build them, and train the AI behind them.</h1>
+                <p class="hero-lead">UI/UX designer, developer and AI/ML engineer. I take websites and apps from the first sketch to shipped code, and train the models behind them when a product needs AI, like <a href="#svgforge">SvgForge</a>, the live AI render engine I founded.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-accent" href="#design">See my design work <span aria-hidden="true">↓</span></a>
+                    <a class="btn btn-ghost" href="#projects">Projects I've built</a>
+                </div>
+                <ul class="hero-facts">
+                    <li><b>SvgForge</b><span>AI Render Engine</span></li>
+                    <li><b>Walnut Folks Group</b><span>UI/UX for client brands, plus AI-vision vectorization</span></li>
+                    <li><b>Trapcult</b><span>Co-founder of an AI booking platform for touring artists</span></li>
+                    <li><b>Resspro</b><span>Designed and built a medical app, Figma to SwiftUI</span></li>
+                </ul>
+            </div>
+        </section>
 
-                <div class="figma-grid">
-                    <article class="figma-card">
-                        <a class="fc-canvas" href="https://gomoss.co" target="_blank" rel="noopener" aria-label="Visit the live MOSS website, gomoss.co">
-                            <div class="fc-bar">
-                                <svg aria-hidden="true"><use href="#figma-logo" /></svg>
-                                <span>MOSS · Brand &amp; Web</span>
-                                <em class="fc-live">Live</em>
-                                <em class="fc-open">Visit gomoss.co ↗</em>
-                            </div>
-                            <figure class="fc-site">
-                                <figcaption>gomoss.co · Home</figcaption>
-                                <div class="fc-browser">
-                                    <div class="fc-browser-bar"><i></i><i></i><i></i><span>gomoss.co</span></div>
-                                    <img src="assets/web/fc-moss-site.jpg" width="1952" height="1044" loading="lazy" alt="MOSS website home page: Sound without any limits">
+        <!-- BRAND STRIP: every brand and what I did for it, scrolling -->
+        <section class="brands" aria-label="Brands I've worked with">
+            <p class="brands-label">Brands I've designed for</p>
+            <div class="marquee">
+                <ul class="brand-list">
+                    <li class="brand"><span class="bt bt-aries">Aries Perfumes</span></li>
+                    <li class="brand"><img class="bl bl-icos" src="assets/brands/icosmetiques.png" width="495" height="96" alt="iCosmétiques"></li>
+                    <li class="brand"><img class="bl bl-moss" src="assets/brands/moss.png" width="371" height="96" alt="MOSS"></li>
+                    <li class="brand"><img class="bl bl-dm" src="assets/brands/dailymonk.png" width="282" height="96" alt="DailyMonk"></li>
+                    <li class="brand"><img class="bl bl-trap" src="assets/brands/trapcult.png" width="411" height="96" alt="Trapcult"></li>
+                    <li class="brand"><img class="bl bl-comfy" src="assets/brands/comfycozy.png" width="537" height="96" alt="Comfy Cozy"></li>
+                    <li class="brand"><img class="bl bl-emb" src="assets/brands/embryolisse.png" width="503" height="96" alt="Embryolisse"></li>
+                    <li class="brand"><img class="bl bl-avira" src="assets/brands/avira.png" width="144" height="96" alt="Avira"></li>
+                    <li class="brand"><img class="bl bl-nuvia" src="assets/brands/nuvia.png" width="320" height="96" alt="Nuvia"></li>
+                </ul>
+                <ul class="brand-list" aria-hidden="true">
+                    <li class="brand"><span class="bt bt-aries">Aries Perfumes</span></li>
+                    <li class="brand"><img class="bl bl-icos" src="assets/brands/icosmetiques.png" width="495" height="96" alt=""></li>
+                    <li class="brand"><img class="bl bl-moss" src="assets/brands/moss.png" width="371" height="96" alt=""></li>
+                    <li class="brand"><img class="bl bl-dm" src="assets/brands/dailymonk.png" width="282" height="96" alt=""></li>
+                    <li class="brand"><img class="bl bl-trap" src="assets/brands/trapcult.png" width="411" height="96" alt=""></li>
+                    <li class="brand"><img class="bl bl-comfy" src="assets/brands/comfycozy.png" width="537" height="96" alt=""></li>
+                    <li class="brand"><img class="bl bl-emb" src="assets/brands/embryolisse.png" width="503" height="96" alt=""></li>
+                    <li class="brand"><img class="bl bl-avira" src="assets/brands/avira.png" width="144" height="96" alt=""></li>
+                    <li class="brand"><img class="bl bl-nuvia" src="assets/brands/nuvia.png" width="320" height="96" alt=""></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- DESIGN PORTFOLIO: the page scroll moves the brands sideways (script.js); on phones it's a swipe carousel -->
+        <section class="design" id="design" aria-labelledby="design-title">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <p class="kicker">Design portfolio</p>
+                    <h2 id="design-title">Brands and products I've designed</h2>
+                    <p class="section-lead">Websites, Amazon stores and campaigns, one brand at a time. Keep scrolling and the work moves sideways.</p>
+                </header>
+            </div>
+
+            <div class="h-scroll" data-hscroll>
+                <div class="h-pin">
+                    <div class="h-track">
+
+                        <!-- 01 MOSS website -->
+                        <article class="panel" data-name="MOSS · Website" aria-labelledby="p-moss">
+                            <div class="panel-card">
+                                <div class="panel-copy">
+                                    <p class="panel-kicker"><span>01</span>Web design</p>
+                                    <h3 id="p-moss">MOSS</h3>
+                                    <p class="panel-lead">Brand website for an audio brand: a cinematic, product-first homepage built around one promise, sound without limits, then a feature grid that sells the specs at a glance.</p>
+                                    <dl class="panel-meta">
+                                        <div><dt>Role</dt><dd>Web &amp; visual designer</dd></div>
+                                        <div><dt>Status</dt><dd><span class="live-dot" aria-hidden="true"></span>Live at gomoss.co</dd></div>
+                                    </dl>
+                                    <div class="panel-links">
+                                        <a class="btn btn-accent btn-sm" href="https://gomoss.co" target="_blank" rel="noopener">Visit gomoss.co <span aria-hidden="true">↗</span></a>
+                                        <a class="btn btn-ghost btn-sm" href="https://www.figma.com/design/CqC7FoldO2GV7TDWKq0AL8/Untitled?node-id=0-1" target="_blank" rel="noopener">Figma file <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                    <p class="panel-hint hint-pinned">Keep scrolling to go down the homepage ↓</p>
                                 </div>
+                                <div class="panel-visual">
+                                    <!-- the window scrolls down the homepage to the feature grid before the next brand slides in -->
+                                    <figure class="browser v-site" data-inner>
+                                        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>gomoss.co</span></div>
+                                        <div class="site-view">
+                                            <div class="site-page">
+                                                <img src="assets/web/fc-moss-site.jpg" width="1952" height="1044" loading="lazy" alt="MOSS website home page: Sound without any limits">
+                                                <div class="moss-bento">
+                                                    <div class="mb-row mb-top">
+                                                        <img class="mb-tile mb-wide" src="assets/web/moss-bento/moss-tiny-huge.jpg" width="1800" height="960" loading="lazy" alt="Looks tiny. Sounds huge.">
+                                                        <img class="mb-tile mb-tall" src="assets/web/moss-bento/moss-product.jpg" width="801" height="960" loading="lazy" alt="MOSS earbuds and case on a light blue background">
+                                                    </div>
+                                                    <div class="mb-row mb-bottom">
+                                                        <img class="mb-tile" src="assets/web/moss-bento/moss-35hr.jpg" width="654" height="436" loading="lazy" alt="35 hours of cumulative playback time">
+                                                        <img class="mb-tile" src="assets/web/moss-bento/moss-bluetooth.jpg" width="654" height="436" loading="lazy" alt="Latest Bluetooth v6.0: fast pairing and stable connectivity">
+                                                        <img class="mb-tile" src="assets/web/moss-bento/moss-ipx5.jpg" width="654" height="436" loading="lazy" alt="IPX5 sweat and water resistance">
+                                                        <img class="mb-tile" src="assets/web/moss-bento/moss-compatibility.jpg" width="654" height="436" loading="lazy" alt="Seamless compatibility with iOS and Android">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </figure>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 02 MOSS Amazon store -->
+                        <article class="panel" data-name="MOSS · Amazon Brand Store" aria-labelledby="p-moss-store">
+                            <div class="panel-card">
+                                <div class="panel-copy">
+                                    <p class="panel-kicker"><span>02</span>E-commerce</p>
+                                    <h3 id="p-moss-store">MOSS Amazon Store</h3>
+                                    <p class="panel-lead">A cinematic store homepage plus one page per product line, from TWS earbuds and neckbands to cables. Every product page follows the same three beats: hero, features, lifestyle.</p>
+                                    <dl class="panel-meta">
+                                        <div><dt>Role</dt><dd>Store &amp; banner designer</dd></div>
+                                        <div><dt>Scope</dt><dd>Homepage and 5 product pages</dd></div>
+                                    </dl>
+                                    <p class="panel-hint">Pick a product in the window →</p>
+                                </div>
+                                <div class="panel-visual">
+                                    <div class="tab-window v-store" data-tabs>
+                                        <div class="pin-bar">
+                                            <span class="pin-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                            <div class="pin-tabs" role="group" aria-label="MOSS product pages">
+                                                <button type="button" class="pin-tab" aria-pressed="true">Home</button>
+                                                <button type="button" class="pin-tab" aria-pressed="false">Endura</button>
+                                                <button type="button" class="pin-tab" aria-pressed="false">Lume</button>
+                                                <button type="button" class="pin-tab" aria-pressed="false">Whisper</button>
+                                                <button type="button" class="pin-tab" aria-pressed="false">Stride</button>
+                                                <button type="button" class="pin-tab" aria-pressed="false">Cable</button>
+                                            </div>
+                                            <span class="pin-count" aria-hidden="true">1 / 6</span>
+                                        </div>
+                                        <div class="pin-slides">
+                                            <figure class="slide">
+                                                <figcaption>Store homepage</figcaption>
+                                                <div class="stack">
+                                                    <img src="assets/web/moss-home-hero.jpg" width="2400" height="480" loading="lazy" alt="MOSS store homepage hero: Habit made instinct">
+                                                    <img src="assets/web/moss-home-earpods.jpg" width="2400" height="480" loading="lazy" alt="MOSS earpods category banner">
+                                                    <img src="assets/web/moss-home-compare.jpg" width="2400" height="480" loading="lazy" alt="Echo Endura and Echo Whisper comparison banner">
+                                                </div>
+                                            </figure>
+                                            <figure class="slide">
+                                                <figcaption>Echo Endura</figcaption>
+                                                <div class="stack">
+                                                    <img src="assets/web/moss-endura-1.jpg" width="2400" height="480" loading="lazy" alt="Echo Endura page hero">
+                                                    <img src="assets/web/moss-endura-2.jpg" width="2400" height="480" loading="lazy" alt="Echo Endura features: 8mm drivers, 70 hours playtime, quad mic, Bluetooth 5.4">
+                                                    <img src="assets/web/moss-endura-3.jpg" width="2400" height="480" loading="lazy" alt="Echo Endura lifestyle banner: Beyond Sound, Into Sensation">
+                                                </div>
+                                            </figure>
+                                            <figure class="slide">
+                                                <figcaption>Echo Lume</figcaption>
+                                                <div class="stack">
+                                                    <img src="assets/web/moss-lume-1.jpg" width="2400" height="480" loading="lazy" alt="Echo Lume page hero">
+                                                    <img src="assets/web/moss-lume-2.jpg" width="2400" height="480" loading="lazy" alt="Echo Lume features: IPX5, Bluetooth 6.0, ENC for clear calls, 45 hours playtime">
+                                                    <img src="assets/web/moss-lume-3.jpg" width="2400" height="480" loading="lazy" alt="Echo Lume lifestyle banner: Compact form, Sound Amplified">
+                                                </div>
+                                            </figure>
+                                            <figure class="slide">
+                                                <figcaption>Echo Whisper</figcaption>
+                                                <div class="stack">
+                                                    <img src="assets/web/moss-whisper-1.jpg" width="2400" height="480" loading="lazy" alt="Echo Whisper page hero">
+                                                    <img src="assets/web/moss-whisper-2.jpg" width="2400" height="480" loading="lazy" alt="Echo Whisper features: 10mm drivers, 60 hours playtime, IPX5, 360 spatial audio">
+                                                    <img src="assets/web/moss-whisper-3.jpg" width="2400" height="480" loading="lazy" alt="Echo Whisper lifestyle banner: Endless Depth, Quiet Sound">
+                                                </div>
+                                            </figure>
+                                            <figure class="slide">
+                                                <figcaption>Echo Stride</figcaption>
+                                                <div class="stack">
+                                                    <img src="assets/web/moss-stride-1.jpg" width="2400" height="480" loading="lazy" alt="Echo Stride neckband page hero">
+                                                    <img src="assets/web/moss-stride-2.jpg" width="2400" height="480" loading="lazy" alt="Echo Stride features: IPX5, Bluetooth 6.0, ENC for clear calls, 45 hours playtime">
+                                                    <img src="assets/web/moss-stride-3.jpg" width="2400" height="480" loading="lazy" alt="Echo Stride lifestyle banner: Wear Light, Wander Far">
+                                                </div>
+                                            </figure>
+                                            <figure class="slide">
+                                                <figcaption>Cable</figcaption>
+                                                <div class="stack">
+                                                    <img src="assets/web/moss-cable-1.jpg" width="2400" height="480" loading="lazy" alt="MOSS Cable page hero">
+                                                    <img src="assets/web/moss-cable-2.jpg" width="2400" height="480" loading="lazy" alt="MOSS Cable features: 1.2m, extended frame protection, 480 Mbps, 65W quick charge">
+                                                    <img src="assets/web/moss-cable-3.jpg" width="2400" height="480" loading="lazy" alt="MOSS Cable lifestyle banner: Ready To Go, Before You Know It">
+                                                </div>
+                                            </figure>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 03 DailyMonk -->
+                        <article class="panel" data-name="DailyMonk · Website banners" aria-labelledby="p-dm">
+                            <div class="panel-card">
+                                <div class="panel-copy">
+                                    <p class="panel-kicker"><span>03</span>Website banners</p>
+                                    <h3 id="p-dm">DailyMonk</h3>
+                                    <p class="panel-lead">Home page banners for desktop and mobile, festive promos and a blog banner series for a plant-protein brand, all in one warm, consistent style.</p>
+                                    <dl class="panel-meta">
+                                        <div><dt>Role</dt><dd>Visual &amp; web designer</dd></div>
+                                        <div><dt>Status</dt><dd><span class="live-dot" aria-hidden="true"></span>Live at dailymonk.in</dd></div>
+                                    </dl>
+                                    <div class="panel-links">
+                                        <a class="btn btn-accent btn-sm" href="https://dailymonk.in" target="_blank" rel="noopener">Visit dailymonk.in <span aria-hidden="true">↗</span></a>
+                                        <a class="btn btn-ghost btn-sm" href="https://www.figma.com/design/hhtqZhSOByDy0tcofX4Kd8/Untitled" target="_blank" rel="noopener">Figma file <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                </div>
+                                <div class="panel-visual">
+                                    <div class="v-dm">
+                                        <figure class="figma-canvas">
+                                            <div class="browser-bar" aria-hidden="true"><svg viewBox="0 0 38 57"><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5z" /><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19V0z" /><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5z" /><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" /><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" /></svg><span>DailyMonk · Website</span></div>
+                                            <img src="assets/web/fc-dailymonk-figma.jpg" width="1066" height="1200" loading="lazy" alt="DailyMonk Figma file: product page, home page banners and product banners">
+                                        </figure>
+                                        <div class="mini-grid">
+                                            <img src="assets/web/dm-1.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: What's in a lab report?">
+                                            <img src="assets/web/dm-2.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Stevia and monk fruit, how we sweeten without added sugar">
+                                            <img src="assets/web/dm-3.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: How much protein does your child actually need?">
+                                            <img src="assets/web/dm-4.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Plant-based vs. whey protein">
+                                            <img class="hide-sm" src="assets/web/dm-5.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Best plant-based protein powders, a guide for beginners">
+                                            <img class="hide-sm" src="assets/web/dm-6.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: The power of superfoods protein">
+                                            <img class="hide-sm" src="assets/web/dm-7.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Protein powder for kids, zero sugar options">
+                                            <img class="hide-sm" src="assets/web/dm-8.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Why fiber matters in your protein powder">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 04 iCosmétiques -->
+                        <article class="panel" data-name="iCosmétiques · Amazon Brand Store" aria-labelledby="p-icos">
+                            <div class="panel-card">
+                                <div class="panel-copy">
+                                    <p class="panel-kicker"><span>04</span>Amazon Brand Store</p>
+                                    <h3 id="p-icos">iCosmétiques</h3>
+                                    <p class="panel-lead">A clean, clinical store for a dermatology-first haircare brand. The page builds trust in order: founder credentials, key ingredients, 28-day results, then a simple three-step routine.</p>
+                                    <dl class="panel-meta">
+                                        <div><dt>Role</dt><dd>Visual designer</dd></div>
+                                        <div><dt>Scope</dt><dd>Brand store, five sections</dd></div>
+                                    </dl>
+                                </div>
+                                <div class="panel-visual">
+                                    <div class="store-frame light v-icos">
+                                        <img src="assets/web/icos-1-hero.jpg" width="2400" height="480" loading="lazy" alt="iCosmétiques hero: Dermatology-First Trichology, 45+ years of medical R&amp;D">
+                                        <img src="assets/web/icos-2-proof.jpg" width="2400" height="480" loading="lazy" alt="Founder credentials and dermatological safety banner">
+                                        <img src="assets/web/icos-3-ingredients.jpg" width="2400" height="480" loading="lazy" alt="Key ingredients and formulation claims banner">
+                                        <img src="assets/web/icos-4-results.jpg" width="2400" height="480" loading="lazy" alt="Day 1 to Day 28 hair repair progression banner">
+                                        <img src="assets/web/icos-5-routine.jpg" width="2400" height="480" loading="lazy" alt="Three-step haircare routine banner">
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 05 Visual design -->
+                        <article class="panel" data-name="Visual design · Posters &amp; events" aria-labelledby="p-vis">
+                            <div class="panel-card panel-wide">
+                                <div class="panel-copy">
+                                    <p class="panel-kicker"><span>05</span>Visual design</p>
+                                    <h3 id="p-vis">Posters, events and motion</h3>
+                                    <p class="panel-lead">Branding and campaigns for concerts, campus events and hackathons, from print to motion.</p>
+                                </div>
+                                <div class="gallery">
+                                    <div class="gallery-row">
+                                        <figure class="poster" style="--r: 0.8">
+                                            <img src="assets/web/gd-poster1.jpg" width="1280" height="1600" loading="lazy" alt="All About Anxiety Bangalore concert poster">
+                                            <figcaption>All About Anxiety</figcaption>
+                                        </figure>
+                                        <figure class="poster motion-preview" style="--r: 0.5625">
+                                            <div class="media">
+                                                <img src="assets/poster4.jpg" width="900" height="1600" loading="lazy" alt="Hacktoberfest poster" class="preview-img">
+                                                <video src="assets/motion-graphics.mp4" class="preview-video" loop muted playsinline preload="none"></video>
+                                                <span class="motion-badge" aria-hidden="true"><span class="hint-hover">▶ Hover to play</span><span class="hint-tap">▶ Tap to play</span></span>
+                                            </div>
+                                            <figcaption>Hacktoberfest motion poster</figcaption>
+                                        </figure>
+                                        <figure class="poster" style="--r: 0.7504">
+                                            <img src="assets/poster2.jpg" width="475" height="633" loading="lazy" alt="GDGC recruitment poster">
+                                            <figcaption>GDGC recruitment</figcaption>
+                                        </figure>
+                                        <figure class="poster" style="--r: 0.5625">
+                                            <img src="assets/web/gd-flyer.png" width="900" height="1600" loading="lazy" alt="Campaign display flyer">
+                                            <figcaption>Display flyer</figcaption>
+                                        </figure>
+                                        <figure class="poster" style="--r: 1.1132">
+                                            <img src="assets/web/gd-poster3.jpg" width="1200" height="1078" loading="lazy" alt="Vidya Vox NYE 2025 at UDC Dallas poster">
+                                            <figcaption>Vidya Vox NYE · Dallas</figcaption>
+                                        </figure>
+                                    </div>
+                                    <div class="gallery-row hide-sm">
+                                        <figure class="poster" style="--r: 2">
+                                            <img src="assets/web/gd-banner1.jpg" width="2000" height="1000" loading="lazy" alt="Avinya CSIT event banner">
+                                            <figcaption>Avinya CSIT</figcaption>
+                                        </figure>
+                                        <figure class="poster" style="--r: 3.9409">
+                                            <img src="assets/web/gd-banner2.jpg" width="2400" height="609" loading="lazy" alt="MLRIT Integration banner">
+                                            <figcaption>MLRIT Integration</figcaption>
+                                        </figure>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                    <div class="h-ui wrap">
+                        <span class="h-count"><b>01</b> / 05</span>
+                        <span class="h-name" aria-live="polite">MOSS · Website</span>
+                        <span class="h-bar" aria-hidden="true"><i></i></span>
+                        <span class="h-arrows">
+                            <button type="button" class="h-prev" aria-label="Previous brand">←</button>
+                            <button type="button" class="h-next" aria-label="Next brand">→</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS (from the resume): the engineering side -->
+        <section class="section projects" id="projects" aria-label="Projects">
+            <div class="wrap">
+                <!-- SvgForge -->
+                <article class="case" id="svgforge" aria-labelledby="svgforge-title">
+                    <header class="case-head case-head-visual reveal">
+                        <div>
+                            <p class="case-kicker"><span>01</span>AI render engine · Live product</p>
+                            <h3 id="svgforge-title">SvgForge</h3>
+                            <p class="case-lead">I conceived, designed and shipped a live AI render engine that re-renders one source design across every size and platform in a single pass, keeping every layer in proportion with no manual rework.</p>
+                            <div class="case-links">
+                                <a class="btn btn-accent" href="https://www.svgforge.in" target="_blank" rel="noopener">Visit svgforge.in <span aria-hidden="true">↗</span></a>
+                                <a class="btn btn-ghost" href="https://www.svgforge.in/editor" target="_blank" rel="noopener">Open the editor <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                        <a class="sf-shot" href="https://www.svgforge.in" target="_blank" rel="noopener" aria-label="Open svgforge.in">
+                            <figure class="browser">
+                                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>svgforge.in</span></div>
+                                <img src="assets/svgforge/sf-hero.jpg" width="1440" height="900" alt="SvgForge landing page: Resize the layers, not the picture">
                             </figure>
                         </a>
-                        <div class="fc-info">
-                            <h4>MOSS</h4>
-                            <p>Campaign creatives, product visuals and web banners for an audio brand.</p>
-                            <div class="fc-links">
-                                <a class="fc-link live" href="https://gomoss.co" target="_blank" rel="noopener"><span>Live website</span>gomoss.co ↗</a>
-                                <a class="fc-link" href="https://www.figma.com/design/CqC7FoldO2GV7TDWKq0AL8/Untitled?node-id=0-1" target="_blank" rel="noopener"><span>Figma file</span>View designs ↗</a>
-                            </div>
+                    </header>
+                    <dl class="case-meta case-meta-row reveal">
+                        <div><dt>Role</dt><dd>Founder: product, UX/UI, front end and the AI engine</dd></div>
+                        <div><dt>Year</dt><dd>2026</dd></div>
+                        <div><dt>Platform</dt><dd>Web app for website, app-design and creative workflows</dd></div>
+                        <div><dt>Status</dt><dd><span class="live-dot" aria-hidden="true"></span>Live at svgforge.in</dd></div>
+                    </dl>
+
+                    <div class="case-cols reveal">
+                        <div>
+                            <h4>The problem</h4>
+                            <p>Every campaign needs the same design at many sizes: feed post, portrait, story, display and website hero. Rebuilding each one by hand is slow, and the layout breaks along the way.</p>
                         </div>
+                        <div>
+                            <h4>What I built</h4>
+                            <p>A proprietary engine trained on real design data for layer detection, smart layer scraping and layout adaptation. Drop in a layered SVG, Photoshop or Illustrator file and it lays the design out again at five sizes.</p>
+                        </div>
+                        <div>
+                            <h4>How it feels</h4>
+                            <p>No account and no setup. A scroll story explains the product, an editor lets you adjust any layer on one size, and every size exports as a labelled frame for Figma, Photoshop or Illustrator.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pinned window: the steps on the left, the screen on the right. It stays in place while the page
+                         scrolls, and each stretch of scroll shows the next screen (script.js). -->
+                    <div class="pin-scroll" data-pin>
+                        <div class="pin pin-split">
+                            <div class="pin-side">
+                                <p class="pin-label">The product, screen by screen</p>
+                                <div class="pin-steps" role="group" aria-label="SvgForge screens">
+                                    <button type="button" class="pin-tab" aria-pressed="true"><span class="ps-num">01</span><span class="ps-body"><b>Landing page</b><span class="ps-text">One promise and one action. The trust points sit right under the button.</span></span></button>
+                                    <button type="button" class="pin-tab" aria-pressed="false"><span class="ps-num">02</span><span class="ps-body"><b>Every layer, found</b><span class="ps-text">Before any result, the story shows what the engine sees: headline, tagline, logos, photo and shade.</span></span></button>
+                                    <button type="button" class="pin-tab" aria-pressed="false"><span class="ps-num">03</span><span class="ps-body"><b>Five sizes</b><span class="ps-text">One design is laid out again at five ad sizes, every layer kept in proportion.</span></span></button>
+                                    <button type="button" class="pin-tab" aria-pressed="false"><span class="ps-num">04</span><span class="ps-body"><b>Into Figma</b><span class="ps-text">Each size lands as its own frame, named for Meta, Google, mobile and desktop.</span></span></button>
+                                    <button type="button" class="pin-tab" aria-pressed="false"><span class="ps-num">05</span><span class="ps-body"><b>Editor</b><span class="ps-text">Switch sizes from one bar and adjust a layer on one size without touching the others.</span></span></button>
+                                    <button type="button" class="pin-tab" aria-pressed="false"><span class="ps-num">06</span><span class="ps-body"><b>Examples</b><span class="ps-text">Real ads at every size, in one window that stays put while the page scrolls.</span></span></button>
+                                </div>
+                            </div>
+                            <div class="pin-window">
+                                <div class="pin-bar">
+                                    <span class="pin-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                    <span class="pin-url">svgforge.in</span>
+                                    <span class="pin-count" aria-hidden="true">1 / 6</span>
+                                </div>
+                                <div class="pin-slides">
+                                    <figure class="slide" data-title="Landing page" data-text="One promise and one action. The trust points sit right under the button.">
+                                        <img src="assets/svgforge/sf-hero.jpg" width="1440" height="900" loading="lazy" alt="SvgForge landing page: Resize the layers, not the picture">
+                                        <figcaption><b>Landing page.</b> One promise and one action. The trust points sit right under the button.</figcaption>
+                                    </figure>
+                                    <figure class="slide" data-title="Every layer, found" data-text="Before any result, the story shows what the engine sees: headline, tagline, logos, photo and shade.">
+                                        <img src="assets/svgforge/sf-story-2.jpg" width="1440" height="900" loading="lazy" alt="SvgForge story step 2: every layer of the design labelled">
+                                        <figcaption><b>Every layer, found.</b> Before any result, the story shows what the engine sees.</figcaption>
+                                    </figure>
+                                    <figure class="slide" data-title="Five sizes" data-text="One design is laid out again at five ad sizes, every layer kept in proportion.">
+                                        <img src="assets/svgforge/sf-story-3.jpg" width="1440" height="900" loading="lazy" alt="SvgForge story step 3: the design at five ad sizes">
+                                        <figcaption><b>Five sizes.</b> One design, laid out again at five ad sizes.</figcaption>
+                                    </figure>
+                                    <figure class="slide" data-title="Into Figma" data-text="Each size lands as its own frame, named for Meta, Google, mobile and desktop, inside the tools designers already use.">
+                                        <img src="assets/svgforge/sf-story-4.jpg" width="1440" height="900" loading="lazy" alt="SvgForge story step 4: every size as a labelled Figma frame">
+                                        <figcaption><b>Into Figma.</b> Each size lands as its own labelled frame.</figcaption>
+                                    </figure>
+                                    <figure class="slide" data-title="Editor" data-text="Switch sizes from one bar and adjust a layer on one size without touching the others. Reset any size in a click.">
+                                        <img src="assets/svgforge/sf-editor-example.jpg" width="1440" height="900" loading="lazy" alt="SvgForge editor: layers list, size switcher and inspector">
+                                        <figcaption><b>Editor.</b> Adjust a layer on one size without touching the others.</figcaption>
+                                    </figure>
+                                    <figure class="slide" data-title="Examples" data-text="Real ads at every size, in one window that stays put while the page scrolls.">
+                                        <img src="assets/svgforge/sf-examples.jpg" width="1440" height="900" loading="lazy" alt="SvgForge examples window showing one ad at five sizes">
+                                        <figcaption><b>Examples.</b> Real ads at every size, in one pinned window.</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <p class="pin-caption pin-caption-sm" aria-live="polite"><b class="pin-title">Landing page</b> <span class="pin-text">One promise and one action. The trust points sit right under the button.</span></p>
+                        </div>
+                    </div>
+
+                    <div class="chat-track" id="svgforge-chat">
+                      <h4 class="chat-heading">I built the SvgForge MCP server for Claude</h4>
+                    <div class="chat-wrap">
+                      <p class="chat-badge"><span>Anthropic Cyber Verification Program</span><i aria-hidden="true">·</i><span>Claude Mythos Access</span></p>
+                      <div class="chat" role="img"
+                        aria-label="A Claude chat on Mythos 5.2 with the svgforge connector switched on: the file Velvet Vanilla.svg is dropped in with the message Resize this to all five ad sizes, Claude runs the SvgForge tools one by one, and the five resized ads appear.">
+                        <div class="chat-bar">
+                          <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></svg><span class="chat-title">Resize Velvet Vanilla</span>
+                        </div>
+                        <div class="chat-body">
+                          <div class="chat-msg chat-user">
+                            <div class="chat-file"><span class="chat-file-icon">SVG</span><span><b>Velvet Vanilla.svg</b><small>2.5 MB · 19 layers</small></span></div>
+                            <p>Resize this to all five ad sizes.</p>
+                          </div>
+                          <div class="chat-msg chat-claude">
+                            <span class="chat-avatar"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></svg></span>
+                            <div class="chat-answer">
+                              <p class="chat-say">I'll use SvgForge for the layers and background, and place them myself.</p>
+                              <ol class="chat-tools">
+                                <li><span class="chat-tool-name">svgforge <code>open_svg</code></span><span>Velvet Vanilla.svg loaded</span></li>
+                                <li><span class="chat-tool-name">svgforge <code>layers</code></span><span>19 layers: headline, 5 stats, product</span></li>
+                                <li><span class="chat-tool-name">svgforge <code>background</code></span><span>grown to every size</span></li>
+                                <li><span class="chat-tool-name">svgforge <code>compose</code></span><span>layers placed at 5 sizes</span></li>
+                                <li><span class="chat-tool-name">svgforge <code>save</code></span><span>5 files saved</span></li>
+                              </ol>
+                              <div class="chat-results">
+                                <figure style="--r:1/1"><img src="assets/svgforge/chat/velvet-1080x1080.jpg" alt="" loading="lazy" width="560" height="560"><figcaption>1080×1080</figcaption></figure>
+                                <figure style="--r:1/1"><img src="assets/svgforge/chat/velvet-1200x1200.jpg" alt="" loading="lazy" width="560" height="560"><figcaption>1200×1200</figcaption></figure>
+                                <figure style="--r:4/5"><img src="assets/svgforge/chat/velvet-1200x1500.jpg" alt="" loading="lazy" width="448" height="560"><figcaption>1200×1500</figcaption></figure>
+                                <figure style="--r:9/16"><img src="assets/svgforge/chat/velvet-1080x1920.jpg" alt="" loading="lazy" width="315" height="560"><figcaption>1080×1920</figcaption></figure>
+                                <figure style="--r:1.91/1"><img src="assets/svgforge/chat/velvet-1200x628.jpg" alt="" loading="lazy" width="560" height="293"><figcaption>1200×628</figcaption></figure>
+                              </div>
+                              <p class="chat-say chat-done">Done. On the story size I put the five stats in two rows so the product could be bigger.</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chat-input" aria-hidden="true">
+                          <div class="chat-popup" hidden>SvgForge MCP connected <span>11 tools available</span></div>
+                          <span class="chat-typed"></span>
+                          <div class="chat-controls">
+                            <span class="chat-plus">+</span>
+                            <span class="chat-mcp"><span class="chat-switch"><i></i></span>svgforge <em>connected · 11 tools</em></span>
+                            <span class="chat-model">Mythos 5.2 <i>⌄</i></span>
+                            <span class="chat-send">↑</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+                </article>
+
+                <!-- AI tools -->
+                <h3 class="tools-head reveal" id="ai-tools">AI tools</h3>
+                <div class="proj-grid">
+                    <article class="proj-card reveal" id="sam" aria-labelledby="sam-title">
+                        <div class="proj-visual" aria-hidden="true">
+                            <svg class="pipe" viewBox="0 0 560 190">
+                                <path class="flow" d="M128 95H162M268 95H302M408 95H442" />
+                                <g class="node n1"><rect x="20" y="55" width="108" height="80" rx="14" /><rect class="ic" x="44" y="76" width="20" height="16" rx="3" /><rect class="ic" x="70" y="76" width="20" height="16" rx="3" /><rect class="ic" x="96" y="76" width="12" height="16" rx="3" /><text x="74" y="120">Images</text></g>
+                                <g class="node n2"><rect x="162" y="55" width="106" height="80" rx="14" /><path class="ic-line" d="M190 88c4-18 22-24 34-14s28 6 24 22-26 14-36 8-24 2-22-16z" /><text x="215" y="124">SAM masks</text></g>
+                                <g class="node n3"><rect x="302" y="55" width="106" height="80" rx="14" /><path class="ic-line" d="M326 104l18-24 18 16 18-22" /><circle class="ic" cx="326" cy="104" r="3.5" /><circle class="ic" cx="344" cy="80" r="3.5" /><circle class="ic" cx="362" cy="96" r="3.5" /><circle class="ic" cx="380" cy="74" r="3.5" /><text x="355" y="124">Vectors</text></g>
+                                <g class="node n4"><rect x="442" y="55" width="100" height="80" rx="14" /><rect class="ic s1" x="462" y="72" width="60" height="9" rx="4" /><rect class="ic s2" x="462" y="86" width="44" height="9" rx="4" /><rect class="ic s3" x="462" y="100" width="52" height="9" rx="4" /><text x="492" y="124">Sorted</text></g>
+                            </svg>
+                        </div>
+                        <p class="case-kicker"><span>02</span>Computer vision</p>
+                        <h3 id="sam-title">SAM Vision Image Vectorization</h3>
+                        <p class="proj-lead">Intelligent asset retrieval and sorting.</p>
+                        <ul class="proj-points">
+                            <li>Pulls images from a database, extracts the information needed and vectorizes each asset.</li>
+                            <li>Segments and separates individual objects, then auto-classifies them into structured groups and organised asset sets.</li>
+                        </ul>
                     </article>
 
-                    <article class="figma-card">
-                        <a class="fc-canvas" href="https://www.figma.com/design/hhtqZhSOByDy0tcofX4Kd8/Untitled" target="_blank" rel="noopener" aria-label="Open the DailyMonk Figma file">
-                            <div class="fc-bar">
-                                <svg aria-hidden="true"><use href="#figma-logo" /></svg>
-                                <span>DailyMonk · Website</span>
-                                <em class="fc-live">Live</em>
-                                <em class="fc-open">Open in Figma ↗</em>
-                            </div>
-                            <img class="fc-shot" src="assets/web/fc-dailymonk-figma.jpg" width="1066" height="1200" loading="lazy" alt="DailyMonk Figma file: product page, home page banners and product banners">
-                        </a>
-                        <div class="fc-info">
-                            <h4>DailyMonk</h4>
-                            <p>Home page banners for desktop and mobile, festive promos and blog banners for a plant-protein brand.</p>
-                            <div class="fc-links">
-                                <a class="fc-link live" href="https://dailymonk.in" target="_blank" rel="noopener"><span>Live website</span>dailymonk.in ↗</a>
-                                <a class="fc-link" href="https://www.figma.com/design/hhtqZhSOByDy0tcofX4Kd8/Untitled" target="_blank" rel="noopener"><span>Figma file</span>View designs ↗</a>
-                            </div>
+                    <article class="proj-card reveal" id="u2split" aria-labelledby="u2-title">
+                        <div class="proj-visual" aria-hidden="true">
+                            <svg class="diag split" viewBox="0 0 560 190">
+                                <g class="card"><rect class="box" x="20" y="36" width="118" height="104" rx="12" /><circle class="ink" cx="56" cy="76" r="12" /><path class="ink" d="M36 132c2-22 10-34 20-34s18 12 20 34z" /><rect class="bar" x="86" y="62" width="40" height="7" rx="3.5" /><rect class="bar" x="86" y="76" width="30" height="7" rx="3.5" /><text x="79" y="166">Flat ad</text></g>
+                                <path class="flow" d="M148 88H192" />
+                                <g class="card ly l1"><rect class="box" x="202" y="36" width="100" height="104" rx="12" /><circle class="ink" cx="252" cy="74" r="12" /><path class="ink" d="M232 128c2-22 10-34 20-34s18 12 20 34z" /><text x="252" y="166">Subject</text></g>
+                                <g class="card ly l2"><rect class="box" x="318" y="36" width="100" height="104" rx="12" /><rect class="bar" x="338" y="66" width="60" height="8" rx="4" /><rect class="bar" x="338" y="82" width="46" height="8" rx="4" /><rect class="bar" x="338" y="98" width="52" height="8" rx="4" /><text x="368" y="166">Lettering</text></g>
+                                <g class="card ly l3"><rect class="box" x="434" y="36" width="106" height="104" rx="12" /><path class="line" d="M446 112c18-14 30-14 44-4s30 8 40-6" /><path class="line dim" d="M446 92c18-12 32-12 46-2s28 6 38-6" /><text x="487" y="166">Background</text></g>
+                            </svg>
                         </div>
+                        <p class="case-kicker"><span>03</span>Segmentation · Prototype</p>
+                        <h3 id="u2-title">U2-Split</h3>
+                        <p class="proj-lead">Splits a flattened ad back into layers.</p>
+                        <ul class="proj-points">
+                            <li>U²-Net and IS-Net cut out people and products; lettering is kept as original pixel cutouts.</li>
+                            <li>Stable Diffusion inpaints the empty background so the ad can be recomposed at every size, with AI-made parts flagged for review.</li>
+                        </ul>
+                    </article>
+
+                    <article class="proj-card reveal" id="lora" aria-labelledby="lora-title">
+                        <div class="proj-visual" aria-hidden="true">
+                            <svg class="diag llm" viewBox="0 0 560 190">
+                                <g class="card"><rect class="box" x="20" y="36" width="118" height="104" rx="12" /><path class="line" d="M50 52c24 14 34 30 34 36s-10 22-34 36" /><path class="line dim" d="M108 52c-24 14-34 30-34 36s10 22 34 36" /><path class="rung" d="M58 60H100M70 74H88M70 102H88M58 116H100" /><text x="79" y="166">Biotech data</text></g>
+                                <path class="flow" d="M148 88H184" />
+                                <g class="card"><rect class="box" x="194" y="36" width="170" height="104" rx="12" />
+                                    <g class="grid"><rect x="210" y="52" width="18" height="18" rx="3" /><rect x="232" y="52" width="18" height="18" rx="3" /><rect x="254" y="52" width="18" height="18" rx="3" /><rect x="276" y="52" width="18" height="18" rx="3" /><rect x="210" y="74" width="18" height="18" rx="3" /><rect x="232" y="74" width="18" height="18" rx="3" /><rect x="254" y="74" width="18" height="18" rx="3" /><rect x="276" y="74" width="18" height="18" rx="3" /><rect x="210" y="96" width="18" height="18" rx="3" /><rect x="232" y="96" width="18" height="18" rx="3" /><rect x="254" y="96" width="18" height="18" rx="3" /><rect x="276" y="96" width="18" height="18" rx="3" /></g>
+                                    <rect class="adapter a1" x="308" y="52" width="10" height="62" rx="3" /><rect class="adapter a2" x="326" y="52" width="24" height="10" rx="3" />
+                                    <text x="279" y="166">LLM + LoRA</text></g>
+                                <path class="flow" d="M374 88H408" />
+                                <g class="card"><g class="bubble b1"><rect class="box" x="418" y="34" width="122" height="30" rx="15" /><rect class="bar" x="432" y="46" width="70" height="6" rx="3" /></g>
+                                    <g class="bubble b2"><rect class="box" x="418" y="72" width="122" height="30" rx="15" /><rect class="bar" x="432" y="84" width="88" height="6" rx="3" /></g>
+                                    <g class="bubble b3"><rect class="box" x="418" y="110" width="122" height="30" rx="15" /><rect class="bar" x="432" y="122" width="56" height="6" rx="3" /></g>
+                                    <text x="479" y="166">Many languages</text></g>
+                            </svg>
+                        </div>
+                        <p class="case-kicker"><span>04</span>Fine-tuning · LoRA</p>
+                        <h3 id="lora-title">Multilingual biotech LLM</h3>
+                        <p class="proj-lead">A biotechnology language model that works across languages.</p>
+                        <ul class="proj-points">
+                            <li>Fine-tuned with LoRA adapters, so the base LLM learns biotechnology without retraining the whole model.</li>
+                            <li>Built to answer biotechnology questions in more than one language.</li>
+                        </ul>
+                    </article>
+
+                    <article class="proj-card reveal" id="kochi" aria-labelledby="kmrl-title">
+                        <div class="proj-visual" aria-hidden="true">
+                            <svg class="sched" viewBox="0 0 560 190">
+                                <g class="lanes"><path d="M64 38H540M64 76H540M64 114H540M64 152H540" /></g>
+                                <g class="labels"><text x="20" y="42">T1</text><text x="20" y="80">T2</text><text x="20" y="118">T3</text><text x="20" y="156">T4</text></g>
+                                <g class="trips">
+                                    <rect class="t a" x="80" y="29" width="110" height="18" rx="9" /><rect class="t b" x="230" y="29" width="80" height="18" rx="9" /><rect class="t c" x="360" y="29" width="120" height="18" rx="9" />
+                                    <rect class="t b" x="120" y="67" width="90" height="18" rx="9" /><rect class="t a" x="260" y="67" width="130" height="18" rx="9" /><rect class="t c" x="430" y="67" width="70" height="18" rx="9" />
+                                    <rect class="t c" x="70" y="105" width="70" height="18" rx="9" /><rect class="t a" x="190" y="105" width="100" height="18" rx="9" /><rect class="t b" x="340" y="105" width="140" height="18" rx="9" />
+                                    <rect class="t a" x="100" y="143" width="140" height="18" rx="9" /><rect class="t c" x="290" y="143" width="80" height="18" rx="9" /><rect class="t b" x="410" y="143" width="100" height="18" rx="9" />
+                                </g>
+                                <path class="now" d="M64 20V170" />
+                            </svg>
+                        </div>
+                        <p class="case-kicker"><span>05</span>Reinforcement learning</p>
+                        <h3 id="kmrl-title">Kochi Metro Rail Scheduling Algorithm</h3>
+                        <p class="proj-lead">Smart India Hackathon 2025, college-level winner.</p>
+                        <ul class="proj-points">
+                            <li>A reinforcement-learning scheduler for Kochi Metro Rail that learns to allocate trains and resources intelligently.</li>
+                            <li>Optimises the operating schedule automatically instead of by hand.</li>
+                        </ul>
                     </article>
                 </div>
             </div>
-
-            <article class="project-card reveal">
-                <div class="project-meta">
-                    <span class="section-tag">Amazon Brand Store</span>
-                    <h3>MOSS</h3>
-                    <p>Designed the Amazon Brand Store for MOSS, an audio brand: a cinematic homepage plus a dedicated page
-                        for every product line, from TWS earbuds and neckbands to cables. Each product page follows the
-                        same hero, features and lifestyle flow.</p>
-                </div>
-
-                <h4 class="sub-tag">Store Homepage</h4>
-                <div class="store-frame">
-                    <img src="assets/web/moss-home-hero.jpg" width="2400" height="480" loading="lazy" alt="MOSS store homepage hero: Habit made instinct">
-                    <img src="assets/web/moss-home-earpods.jpg" width="2400" height="480" loading="lazy" alt="MOSS earpods category banner">
-                    <img src="assets/web/moss-home-compare.jpg" width="2400" height="480" loading="lazy" alt="Echo Endura and Echo Whisper comparison banner">
-                    <div class="store-tiles">
-                        <img src="assets/web/moss-tile-endura.jpg" width="1200" height="1200" loading="lazy" alt="Echo Endura product tile">
-                        <img src="assets/web/moss-tile-whisper.jpg" width="1200" height="1200" loading="lazy" alt="Echo Whisper product tile">
-                    </div>
-                    <img src="assets/web/moss-lineup.jpg" width="2400" height="480" loading="lazy" alt="MOSS lineup banner: Crafted for Sound, Tuned for You">
-                </div>
-
-                <h4 class="sub-tag">Product Pages</h4>
-                <div class="product-pages">
-                    <figure class="product-page">
-                        <figcaption>Echo Endura</figcaption>
-                        <div class="store-frame">
-                            <img src="assets/web/moss-endura-1.jpg" width="2400" height="480" loading="lazy" alt="Echo Endura page hero">
-                            <img src="assets/web/moss-endura-2.jpg" width="2400" height="480" loading="lazy" alt="Echo Endura features: 8mm drivers, 70 hours playtime, quad mic, Bluetooth 5.4">
-                            <img src="assets/web/moss-endura-3.jpg" width="2400" height="480" loading="lazy" alt="Echo Endura lifestyle banner: Beyond Sound, Into Sensation">
-                        </div>
-                    </figure>
-                    <figure class="product-page">
-                        <figcaption>Echo Lume</figcaption>
-                        <div class="store-frame">
-                            <img src="assets/web/moss-lume-1.jpg" width="2400" height="480" loading="lazy" alt="Echo Lume page hero">
-                            <img src="assets/web/moss-lume-2.jpg" width="2400" height="480" loading="lazy" alt="Echo Lume features: IPX5, Bluetooth 6.0, ENC for clear calls, 45 hours playtime">
-                            <img src="assets/web/moss-lume-3.jpg" width="2400" height="480" loading="lazy" alt="Echo Lume lifestyle banner: Compact form, Sound Amplified">
-                        </div>
-                    </figure>
-                    <figure class="product-page">
-                        <figcaption>Echo Whisper</figcaption>
-                        <div class="store-frame">
-                            <img src="assets/web/moss-whisper-1.jpg" width="2400" height="480" loading="lazy" alt="Echo Whisper page hero">
-                            <img src="assets/web/moss-whisper-2.jpg" width="2400" height="480" loading="lazy" alt="Echo Whisper features: 10mm drivers, 60 hours playtime, IPX5, 360 spatial audio">
-                            <img src="assets/web/moss-whisper-3.jpg" width="2400" height="480" loading="lazy" alt="Echo Whisper lifestyle banner: Endless Depth, Quiet Sound">
-                        </div>
-                    </figure>
-                    <figure class="product-page">
-                        <figcaption>Echo Stride</figcaption>
-                        <div class="store-frame">
-                            <img src="assets/web/moss-stride-1.jpg" width="2400" height="480" loading="lazy" alt="Echo Stride neckband page hero">
-                            <img src="assets/web/moss-stride-2.jpg" width="2400" height="480" loading="lazy" alt="Echo Stride features: IPX5, Bluetooth 6.0, ENC for clear calls, 45 hours playtime">
-                            <img src="assets/web/moss-stride-3.jpg" width="2400" height="480" loading="lazy" alt="Echo Stride lifestyle banner: Wear Light, Wander Far">
-                        </div>
-                    </figure>
-                    <figure class="product-page">
-                        <figcaption>Cable</figcaption>
-                        <div class="store-frame">
-                            <img src="assets/web/moss-cable-1.jpg" width="2400" height="480" loading="lazy" alt="MOSS Cable page hero">
-                            <img src="assets/web/moss-cable-2.jpg" width="2400" height="480" loading="lazy" alt="MOSS Cable features: 1.2m, extended frame protection, 480 Mbps, 65W quick charge">
-                            <img src="assets/web/moss-cable-3.jpg" width="2400" height="480" loading="lazy" alt="MOSS Cable lifestyle banner: Ready To Go, Before You Know It">
-                        </div>
-                    </figure>
-                </div>
-            </article>
-
-            <article class="project-card reveal">
-                <div class="project-meta">
-                    <span class="section-tag">Amazon Design</span>
-                    <h3>DailyMonk</h3>
-                    <p>Designed a banner series for DailyMonk, a plant-protein brand: lab reports, natural sweeteners, kids'
-                        nutrition and plant vs. whey protein, all in one warm, consistent visual style.</p>
-                </div>
-                <div class="store-frame grid-2">
-                    <img src="assets/web/dm-1.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: What's in a lab report?">
-                    <img src="assets/web/dm-2.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Stevia and monk fruit, how we sweeten without added sugar">
-                    <img src="assets/web/dm-3.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: How much protein does your child actually need?">
-                    <img src="assets/web/dm-4.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Plant-based vs. whey protein">
-                    <img src="assets/web/dm-5.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Best plant-based protein powders, a guide for beginners">
-                    <img src="assets/web/dm-6.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: The power of superfoods protein">
-                    <img src="assets/web/dm-7.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Protein powder for kids, zero sugar options">
-                    <img src="assets/web/dm-8.jpg" width="1706" height="730" loading="lazy" alt="DailyMonk banner: Why fiber matters in your protein powder">
-                </div>
-            </article>
-
-            <article class="project-card reveal">
-                <div class="project-meta">
-                    <span class="section-tag">Amazon Brand Store</span>
-                    <h3>iCosmétiques</h3>
-                    <p>Designed a clean, clinical Amazon Brand Store for a dermatology-first haircare brand. The page builds
-                        trust in sequence: founder credentials, key ingredients, 28-day results and a simple three-step
-                        routine.</p>
-                </div>
-                <div class="store-frame light">
-                    <img src="assets/web/icos-1-hero.jpg" width="2400" height="480" loading="lazy" alt="iCosmétiques hero: Dermatology-First Trichology, 45+ years of medical R&amp;D">
-                    <img src="assets/web/icos-2-proof.jpg" width="2400" height="480" loading="lazy" alt="Founder credentials and dermatological safety banner">
-                    <img src="assets/web/icos-3-ingredients.jpg" width="2400" height="480" loading="lazy" alt="Key ingredients and formulation claims banner">
-                    <img src="assets/web/icos-4-results.jpg" width="2400" height="480" loading="lazy" alt="Day 1 to Day 28 hair repair progression banner">
-                    <img src="assets/web/icos-5-routine.jpg" width="2400" height="480" loading="lazy" alt="Three-step haircare routine banner">
-                </div>
-            </article>
-
         </section>
 
-        <!-- 02 · GRAPHIC DESIGN -->
-        <section id="graphic" class="section" data-title="GRAPHIC DESIGN">
-            <header class="section-head reveal">
-                <span class="section-index">02</span>
-                <h2>Graphic Design</h2>
-                <p>Posters, event campaigns and motion.</p>
-            </header>
-
-            <div class="poster-grid reveal">
-                <figure class="poster">
-                    <img src="assets/web/gd-poster1.jpg" width="1280" height="1600" loading="lazy" alt="All About Anxiety Bangalore concert poster">
-                    <figcaption>AAA: Bangalore</figcaption>
-                </figure>
-                <figure class="poster motion-preview">
-                    <div class="media">
-                        <img src="assets/poster4.jpg" width="900" height="1600" loading="lazy" alt="Hacktober poster" class="preview-img">
-                        <video src="assets/motion-graphics.mp4" class="preview-video" loop muted playsinline preload="none"></video>
-                    </div>
-                    <figcaption>Hacktober · hover for motion</figcaption>
-                </figure>
-                <figure class="poster">
-                    <img src="assets/poster2.jpg" width="475" height="633" loading="lazy" alt="GDGC recruitment poster">
-                    <figcaption>GDGC Recruitment</figcaption>
-                </figure>
-                <figure class="poster">
-                    <img src="assets/web/gd-poster3.jpg" width="1200" height="1078" loading="lazy" alt="Vidya Vox NYE 2025 at UDC Dallas poster">
-                    <figcaption>UDC: Dallas</figcaption>
-                </figure>
-                <figure class="poster">
-                    <img src="assets/web/gd-flyer.png" width="900" height="1600" loading="lazy" alt="Display flyer">
-                    <figcaption>Display Flyer</figcaption>
-                </figure>
-            </div>
-
-            <div class="banner-stack reveal">
-                <figure class="poster">
-                    <img src="assets/web/gd-banner1.jpg" width="2000" height="1000" loading="lazy" alt="Avinya CSIT event banner">
-                    <figcaption>Avinya CSIT</figcaption>
-                </figure>
-                <figure class="poster">
-                    <img src="assets/web/gd-banner2.jpg" width="2400" height="609" loading="lazy" alt="MLRIT Integration banner">
-                    <figcaption>MLRIT Integration</figcaption>
-                </figure>
+        <!-- EXPERIENCE (from the resume) -->
+        <section class="section" id="experience">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <p class="kicker">Experience</p>
+                    <h2>Where I've worked</h2>
+                </header>
+                <ol class="jobs">
+                    <li class="job reveal">
+                        <div class="job-when">Aug 2026 – Present</div>
+                        <div class="job-body">
+                            <h3>Co-Founder &amp; AI Engineer</h3>
+                            <p class="job-org"><a href="https://www.trapcult.in/" target="_blank" rel="noopener">Trapcult</a> · Overseas project, South Asia</p>
+                            <ul>
+                                <li>Built the platform that runs bookings, scheduling, payments and travel for a touring artist management company.</li>
+                                <li>Integrated Meta Messenger and WhatsApp bots that automate customer queries, artist scheduling and bookings.</li>
+                                <li>Developed a Text-to-SQL pipeline that answers booking, schedule and operations questions asked in plain English.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="job reveal">
+                        <div class="job-when">Mar 2026 – Nov 2026</div>
+                        <div class="job-body">
+                            <h3>UI/UX Designer &amp; AI/ML Trainee</h3>
+                            <p class="job-org">Walnut Folks Group · Bengaluru</p>
+                            <ul>
+                                <li>Designed conversion-focused UI systems, brand websites, landing pages and campaign creatives for client brands.</li>
+                                <li>Built a PSD-to-Figma XML pipeline that turns Photoshop layers into editable Figma files for developer handoff.</li>
+                                <li>Fine-tuned Hugging Face models on in-house design data for smart layer resizing, and built a SAM-based workflow that separates and sorts assets.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="job reveal">
+                        <div class="job-when">Oct 2025 – Jan 2026</div>
+                        <div class="job-body">
+                            <h3>UI/UX Designer &amp; iOS Developer</h3>
+                            <p class="job-org">Resspro · Bengaluru</p>
+                            <ul>
+                                <li>Designed a mobile-first medical app for appointment booking and patient workflows, from user flows to hi-fi prototypes.</li>
+                                <li>Implemented the iOS interface in SwiftUI directly from the Figma designs.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="job reveal">
+                        <div class="job-when">Present</div>
+                        <div class="job-body">
+                            <h3>Lead Designer</h3>
+                            <p class="job-org">Google DSC · Hyderabad</p>
+                            <ul>
+                                <li>Lead UI/UX and visual design for technical events, hackathons and campaigns, built on a reusable visual system.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="job reveal">
+                        <div class="job-when">Remote</div>
+                        <div class="job-body">
+                            <h3>Graphic &amp; Visual Designer</h3>
+                            <p class="job-org">Clients in Dallas, USA</p>
+                            <ul>
+                                <li>Designed branding systems, social creatives and campaigns for All About Anxiety, and large-format event creatives for Vidya Vox NYE 2025 at UDC Dallas.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- 03 · ABOUT ME -->
-        <section id="about" class="section" data-title="ABOUT ME">
-            <header class="section-head reveal">
-                <span class="section-index">03</span>
-                <h2>About Me</h2>
-                <p>Product design, visual design and AI/ML engineering.</p>
-            </header>
-
-            <div class="glass about-intro reveal">
-                <div>
-                    <h3 class="about-name">Nonith Rao</h3>
-                    <p class="about-role">Product &amp; Visual Designer · AI/ML Engineer · Web &amp; App Developer</p>
-                    <p class="about-summary">Creative product and visual designer with nearly two years of experience crafting
-                        brand visuals, website and e-commerce design, motion graphics and scalable UI systems. On the
-                        engineering side: AI workflows, automation pipelines, conversational bots and SwiftUI apps.</p>
-                </div>
-                <div class="about-contact">
-                    <a class="contact-btn" href="mailto:nonithrao@icloud.com"><span>Email</span>nonithrao@icloud.com</a>
-                    <a class="contact-btn" href="tel:+918309406465"><span>Phone</span>+91 83094 06465</a>
+        <!-- SKILLS (from the resume) -->
+        <section class="section" id="skills">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <p class="kicker">Skills</p>
+                    <h2>Toolkit</h2>
+                </header>
+                <div class="kit">
+                    <div class="kit-row reveal">
+                        <span class="kit-num">01</span>
+                        <div class="kit-title"><h3>UX &amp; design</h3><p>Research to prototype</p></div>
+                        <ul class="chips"><li>User flows</li><li>Wireframing</li><li>Prototyping</li><li>Interaction design</li><li>Design systems</li><li>Brand identity</li><li>Typography</li><li>Layout systems</li></ul>
+                    </div>
+                    <div class="kit-row reveal">
+                        <span class="kit-num">02</span>
+                        <div class="kit-title"><h3>Design tools</h3><p>What I design in</p></div>
+                        <ul class="chips"><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>After Effects</li><li>Premiere Pro</li><li>PSD-to-Figma conversion</li></ul>
+                    </div>
+                    <div class="kit-row reveal">
+                        <span class="kit-num">03</span>
+                        <div class="kit-title"><h3>Build</h3><p>Web, iOS and automation</p></div>
+                        <ul class="chips"><li>SwiftUI</li><li>Xcode</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Python</li><li>C</li><li>REST APIs</li><li>Pillow</li><li>Meta Messenger &amp; WhatsApp bots</li><li>Python automation</li></ul>
+                    </div>
+                    <div class="kit-row reveal">
+                        <span class="kit-num">04</span>
+                        <div class="kit-title"><h3>AI / ML</h3><p>Models I train and ship</p></div>
+                        <ul class="chips"><li>Hugging Face fine-tuning</li><li>LoRA</li><li>Custom model training</li><li>Segment Anything (SAM)</li><li>U²-Net</li><li>Image vectorization</li><li>Reinforcement learning</li><li>Text-to-SQL</li><li>Conversational AI</li><li>ML pipelines</li><li>Generative AI</li><li>Gemini</li><li>Vertex AI</li></ul>
+                    </div>
+                    <div class="kit-row reveal">
+                        <span class="kit-num">05</span>
+                        <div class="kit-title"><h3>Cloud &amp; data</h3><p>Where it runs</p></div>
+                        <ul class="chips"><li>Google Cloud</li><li>Cloud Functions</li><li>Pub/Sub</li><li>App Engine</li><li>API Gateway</li><li>Looker</li><li>Dataplex</li><li>Firebase</li><li>Kubernetes</li><li>Data engineering</li></ul>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="about-grid">
-                <div class="glass reveal">
-                    <h4 class="card-title">Experience</h4>
-                    <ol class="timeline">
-                        <li class="tl-item">
-                            <div class="tl-head"><span class="tl-role">Product Designer &amp; AI/ML Engineer</span></div>
-                            <span class="tl-org">Walnut Folks Group</span>
-                            <ul class="tl-points">
-                                <li>Product and visual design for IBM, Vedantu, Groww and Truecaller.</li>
-                                <li>Conversion-focused UI systems, campaign creatives and landing pages.</li>
-                                <li>AI/ML workflows for smart layer resizing, SAM Vision vectorization and PSD-to-Figma XML handoff, plus Hugging Face fine-tuning.</li>
-                            </ul>
-                        </li>
-                        <li class="tl-item">
-                            <div class="tl-head"><span class="tl-role">Co-Founder &amp; AI Engineer</span></div>
-                            <span class="tl-org">Trapcult · AI Schedule Organization</span>
-                            <ul class="tl-points">
-                                <li>AI-powered artist scheduling and management platform for a leading Hyderabad-based artist management company.</li>
-                                <li>Meta Messenger and WhatsApp bots automating bookings, scheduling and customer support.</li>
-                                <li>Text-to-SQL pipeline for querying bookings and operations in plain language.</li>
-                            </ul>
-                        </li>
-                        <li class="tl-item">
-                            <div class="tl-head"><span class="tl-role">UI/UX Designer &amp; iOS Developer</span><span class="tl-date">Sep 2025 – Jan 2026</span></div>
-                            <span class="tl-org">Resspro</span>
-                            <ul class="tl-points">
-                                <li>Mobile-first medical platform for appointment booking and patient workflows.</li>
-                                <li>High-fidelity UI, interactive prototypes and SwiftUI iOS interfaces.</li>
-                            </ul>
-                        </li>
-                        <li class="tl-item">
-                            <div class="tl-head"><span class="tl-role">Lead Designer</span><span class="tl-date">Present</span></div>
-                            <span class="tl-org">GDGC · Google Developer Group Campus</span>
-                            <ul class="tl-points">
-                                <li>Leads UI/UX, graphic design and visual communication for technical events, hackathons and campaigns.</li>
-                                <li>Reusable templates and visual systems that keep campus-wide events consistent.</li>
-                            </ul>
-                        </li>
-                        <li class="tl-item">
-                            <div class="tl-head"><span class="tl-role">Graphic &amp; Visual Designer</span></div>
-                            <span class="tl-org">All About Anxiety · Vidya Vox NYE 2025</span>
-                            <ul class="tl-points">
-                                <li>Branding, posters and social campaigns for the All About Anxiety concert in Bangalore.</li>
-                                <li>Large-scale event creatives for Vidya Vox NYE 2025 at UDC Dallas.</li>
-                            </ul>
-                        </li>
-                    </ol>
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="wrap about">
+                <div class="about-copy reveal">
+                    <p class="kicker">About</p>
+                    <h2>Design, AI model training and development</h2>
+                    <p>I'm Nonith. I work across three things: UI/UX design, training AI models, and building the software that ships them. Research, Figma and design systems on one side; fine-tuned Hugging Face and LoRA models, vision pipelines, and SwiftUI and web development on the other.</p>
+                    <p>SvgForge is all three at once: I designed it, built it, and trained its engine on real design data. And this website is part of my design work too.</p>
                 </div>
-
                 <div class="about-side">
-                    <div class="glass reveal">
-                        <h4 class="card-title">Design Skills</h4>
-                        <div class="skill-category">
-                            <h5>Product Design</h5>
-                            <div class="skill-chips"><span>Wireframing</span><span>Interaction Design</span><span>User Flows</span><span>Prototyping</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>Visual Design</h5>
-                            <div class="skill-chips"><span>Brand Identity</span><span>Campaign Creatives</span><span>Layout Systems</span><span>Typography</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>Web &amp; E-commerce</h5>
-                            <div class="skill-chips"><span>Landing Pages</span><span>Website Banners</span><span>Amazon Brand Stores</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>Tools</h5>
-                            <div class="skill-chips"><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>After Effects</span><span>Premiere Pro</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>AI &amp; Workflow</h5>
-                            <div class="skill-chips"><span>Generative Design Tools</span><span>AI-assisted Image Generation</span></div>
-                        </div>
+                    <div class="fact-card reveal">
+                        <h3>Education</h3>
+                        <p><b>B.Tech, MLR Institute of Technology</b><br>Hyderabad · 2023 – 2027</p>
                     </div>
-
-                    <div class="glass reveal">
-                        <h4 class="card-title">Education</h4>
-                        <div class="edu">
-                            <span class="edu-school">MLR Institute of Technology</span>
-                            <span class="edu-degree">B.Tech, Computer Science &amp; IT</span>
-                            <span class="edu-years">2023 – 2027</span>
-                        </div>
-                    </div>
-
-                    <div class="glass reveal">
-                        <h4 class="card-title">Achievements</h4>
-                        <ul class="achievements">
-                            <li><strong>Smart India Hackathon 2025</strong><span>College-level winner with an AI-driven scheduling and automation solution.</span></li>
-                            <li><strong>HackerRank Python · 5 Star</strong><span>Five-star rating in Python problem solving.</span></li>
-                            <li><strong>Google Cloud Study Jams 2025–26</strong><span>Compute, Cloud Storage, Pub/Sub, API Gateway, Looker, Dataplex, Cloud Functions, App Engine, Vertex AI, Gemini and Streamlit.</span></li>
+                    <div class="fact-card reveal">
+                        <h3>Achievements</h3>
+                        <ul>
+                            <li><b>Smart India Hackathon 2025</b>: college-level winner with the Kochi Metro Rail RL scheduling algorithm.</li>
+                            <li><b>Google Cloud Study Jams 2025–26</b>: Vertex AI, Gemini, Cloud Functions, Pub/Sub, App Engine, API Gateway.</li>
+                            <li><b>HackerRank Python</b>: 5-star rating.</li>
                         </ul>
                     </div>
-                </div>
-
-                <div class="glass wide reveal">
-                    <h4 class="card-title">Technical Skills</h4>
-                    <div class="tech-skills-grid">
-                        <div class="skill-category">
-                            <h5>Languages</h5>
-                            <div class="skill-chips"><span>Python</span><span>C</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>Frameworks &amp; Libraries</h5>
-                            <div class="skill-chips"><span>SwiftUI</span><span>Pillow</span><span>SAM Vision</span><span>Hugging Face</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>Development</h5>
-                            <div class="skill-chips"><span>Web Development</span><span>iOS Development</span><span>API Development</span><span>Frontend Systems</span><span>Responsive UI</span><span>Backend Integration</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>AI &amp; Automation</h5>
-                            <div class="skill-chips"><span>AI Model Training</span><span>Fine-Tuning</span><span>ML Pipelines</span><span>Python Automation</span><span>Meta &amp; WhatsApp Bots</span><span>Text-to-SQL</span><span>Conversational AI</span><span>Layer Scraping</span><span>Smart Layer Resizing</span><span>SAM Vision Vectorization</span><span>PSD-to-Figma XML</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>Cloud &amp; Tools</h5>
-                            <div class="skill-chips"><span>Google Cloud</span><span>Kubernetes</span><span>Firebase</span><span>Generative AI</span><span>Data Engineering</span><span>Xcode</span></div>
-                        </div>
-                        <div class="skill-category">
-                            <h5>Languages Known</h5>
-                            <div class="skill-chips"><span>English</span><span>Telugu</span><span>Hindi</span><span>Kannada</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass wide reveal">
-                    <h4 class="card-title">Projects</h4>
-                    <div class="project-list">
-                        <div class="mini-project">
-                            <h5>Layer Forge</h5>
-                            <p>AI/ML layer automation trained on design data: smart layer detection, scraping and layout adaptation for scalable creative production.</p>
-                            <span class="badge">In testing</span>
-                        </div>
-                        <div class="mini-project">
-                            <h5>SAM Image Vectorization</h5>
-                            <p>SAM Vision segmentation and vectorization that separates objects and sorts creative assets automatically.</p>
-                        </div>
-                        <div class="mini-project">
-                            <h5>Scheduling Optimization</h5>
-                            <p>Reinforcement-learning system for intelligent scheduling and resource allocation.</p>
-                        </div>
+                    <div class="fact-card reveal">
+                        <h3>Languages</h3>
+                        <p>English, Telugu, Hindi, Kannada</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <footer class="site-footer reveal">
-            <p>Let's work together</p>
-            <a class="footer-mail" href="mailto:nonithrao@icloud.com">nonithrao@icloud.com</a>
-            <small>© 2026 Nonith Rao</small>
-            <p style="margin-top: 18px; font: inherit; font-size: 14px;"><a href="/privacy.html" style="text-decoration: underline;">Privacy &amp; visit analytics</a></p>
-        </footer>
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div class="wrap contact-inner reveal">
+                <p class="kicker">Contact</p>
+                <h2>Let's work together.</h2>
+                <a class="contact-mail" href="mailto:nonithrao@icloud.com">nonithrao@icloud.com</a>
+                <div class="contact-links">
+                    <a class="btn btn-light" href="mailto:nonithrao@icloud.com">Email me</a>
+                    <a class="btn btn-ghost" href="tel:+918309406465">+91 83094 06465</a>
+                    <a class="btn btn-ghost" href="https://www.svgforge.in" target="_blank" rel="noopener">svgforge.in <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Nonith Rao</span>
+            <a href="/privacy.html">Privacy &amp; visit analytics</a>
+        </div>
+    </footer>
 
     <div id="frosted-note" class="glass-note">Website does not represent final version</div>
 
-    <audio id="clickSound">
-        <source src="assets/click.mp3" type="audio/mpeg">
-    </audio>
-
-    <script src="script.js"></script>
+    <script src="script.js?v=chat-theme-2"></script>
 </body>
 
 </html>

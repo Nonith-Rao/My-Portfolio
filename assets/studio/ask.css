@@ -1,0 +1,94 @@
+/* The studio cat opens a small résumé chat above the current page. */
+#ask-launch,#ask-dialog{
+  --inset:clamp(16px,2vw,34px);
+  position:fixed;inset:auto max(var(--inset),env(safe-area-inset-right)) max(var(--inset),env(safe-area-inset-bottom)) auto;
+  z-index:9;color:var(--ink)
+}
+#ask-launch{
+  display:flex;align-items:center;gap:8px;padding:3px 14px 4px 6px;
+  font-size:14px;font-weight:800;line-height:1.2;background:#281e37;
+  border:2px solid #ffb583;border-radius:10px;
+  box-shadow:0 3px #99504b,0 6px 0 1px #100d21,0 9px 22px #07041570;
+  transition:background-color .18s,transform .18s
+}
+#ask-launch:hover{transform:translateY(-3px);background:#433050}
+#ask-launch:active{transform:translateY(1px)}
+#ask-launch img,#ask-dialog img{image-rendering:pixelated}
+body:has(dialog[open]) #ask-launch{visibility:hidden}
+#ask-dialog{
+  --gap:18px;bottom:calc(var(--lift,0px) + max(var(--inset),env(safe-area-inset-bottom)));
+  width:min(398px,100vw - 2 * var(--inset));height:min(562px,var(--available,100dvh) - 2 * var(--inset));
+  margin:0;padding:0;border:1px solid #6a5275;border-radius:14px;
+  box-shadow:0 4px #47344b,0 9px 0 #0c0919,0 20px 90px #06030f99;
+  font-size:14px;line-height:1.55;background:#181426;overscroll-behavior:contain
+}
+#ask-dialog[open]{display:flex;flex-direction:column}
+#ask-dialog::backdrop{background:#0905196b;backdrop-filter:none}
+.ask-top,.ask-foot,.ask-scene,.ask-write,#ask-start button,.ask-links,#ask-follow{display:flex;align-items:center}
+.ask-top{flex:none;background:#251d36;padding:14px 13px 13px var(--gap);border-bottom:1px solid #433452}
+.ask-top>div{margin-right:auto}
+#ask-title{font:600 25px/1.02 Pixel,monospace;letter-spacing:-.04em}
+#ask-source{font-size:12px;margin-top:4px;color:#c8bbd8}
+#ask-dialog .icon-btn{width:36px;height:36px;color:#e0d7ee}
+#ask-feed{position:relative;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6f597e transparent}
+#ask-feed:focus-visible{outline-offset:-3px}
+#ask-welcome{display:flex;flex-direction:column;min-height:100%}
+.ask-scene{
+  gap:12px;min-height:116px;padding:19px var(--gap) 28px;
+  background:linear-gradient(90deg,#241939 0 43%,#251535bd 57%,#29194844),url("hyderabad-sunset.svg") center 67%/cover;
+  border-bottom:1px solid #775164
+}
+[data-sky=night] .ask-scene{background-image:linear-gradient(90deg,#19162d 0 43%,#1b112eaa 57%,#1c102730),url("hyderabad-night.svg")}
+.ask-scene p{font-weight:800;font-size:19px;line-height:1.28;letter-spacing:-.035em;text-shadow:0 2px 2px #28162f,0 0 12px #201024}
+.ask-scene img{width:60px;height:60px;filter:drop-shadow(0 3px #26153277)}
+#ask-start{display:grid;flex:1;align-content:center;padding:12px var(--gap) 16px}
+#ask-start button{text-align:left;font-size:14px;font-weight:650;padding:12px 1px;gap:12px;color:#f2eaff}
+#ask-start button+button{border-top:1px solid #3b2f4b}
+#ask-start img,#ask-start svg{width:28px;height:28px;flex:none;object-fit:contain}
+#ask-start button:after{content:"";margin:0 5px 0 auto;flex:none;width:7px;height:7px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
+#ask-start button:hover,.ask-links a:hover,.ask-foot a:hover{color:var(--accent)}
+#ask-log:not(:empty){padding:var(--gap) var(--gap) 0}
+.ask-turn{display:flex;flex-direction:column;align-items:flex-start;gap:13px;overflow-wrap:anywhere}
+.ask-turn+.ask-turn{margin-top:20px}
+.ask-user,.ask-reply{padding:11px 14px;border-radius:13px;white-space:pre-wrap}
+.ask-user{align-self:flex-end;max-width:90%;border-bottom-right-radius:3px;background:#ffb47f;color:#29192e;font-weight:700}
+.ask-reply{max-width:97%;border-top-left-radius:3px;background:#30263f;color:#fff4ed}
+.ask-links{margin-top:10px;flex-wrap:wrap;gap:7px 16px}
+.ask-links a,.ask-foot a{color:#ffc296;font-size:13px;font-weight:750}
+.ask-links a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#aa705d}
+#ask-follow:not(:empty){padding:14px var(--gap) var(--gap);flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#ask-log:not(:empty):has(+ #ask-follow:empty){padding-bottom:var(--gap)}
+#ask-follow button{color:#d9ceec;font-size:13px;line-height:1.4;text-align:left;padding:8px 11px;border:1px solid #604b72;border-radius:8px}
+#ask-follow button:hover{border-color:#ffb47f;color:var(--accent)}
+#ask-form{padding:13px var(--gap) 10px;flex:none;border-top:1px solid #392f47;background:#1e192e}
+.ask-write{gap:9px;align-items:flex-end;border:1px solid #675374;border-radius:9px;padding:6px 6px 6px 13px;background:#100d20}
+.ask-write:focus-within{border-color:var(--accent)}
+#ask-question{display:block;flex:1;min-width:0;padding:6px 0;border:0;outline:0;resize:none;background:none;font:550 16px/24px var(--sans);color:#fff6ef;max-height:min(108px,24dvh);scrollbar-width:thin}
+#ask-question::placeholder{color:#aea2c1}
+.ask-write button{flex:none;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;background:var(--accent);color:#23172c}
+.ask-write button .i{width:21px;height:21px;stroke-width:2.5}
+.ask-write button:disabled{background:#3d304f;color:#bdb1ce;cursor:default}
+.ask-foot{justify-content:space-between;margin-top:9px;color:#bbafcc;font-size:11px;gap:6px;flex-wrap:wrap}
+.ask-foot a{font-size:12px}
+.ask-foot .i{width:13px}
+footer .legal{padding-right:154px}
+@media(max-width:860px){
+  #ask-launch{flex-direction:column;padding:3px 5px 4px;font-size:11px;gap:1px;--inset:12px}
+  #ask-launch img{width:34px;height:34px}
+  #ask-launch span span{display:none}
+  footer .legal{padding-right:52px}
+}
+@media(max-width:520px){
+  #ask-dialog{--inset:10px;--gap:15px;width:calc(100vw - 2 * var(--inset));height:min(590px,var(--available,100dvh) - 2 * var(--inset) - env(safe-area-inset-bottom))}
+  .ask-scene img{width:49px;height:49px}
+  .ask-scene p{font-size:clamp(16px,5vw,19px)}
+  #ask-start button{font-size:13px;gap:9px}
+  #ask-start img,#ask-start svg{width:24px;height:24px}
+}
+@media(max-height:550px){
+  #ask-dialog{--inset:9px}
+  .ask-top{padding-block:6px}
+  #ask-source,.ask-foot{display:none}
+  .ask-scene{padding-block:10px;min-height:78px}
+  #ask-form{padding-block:8px}
+}

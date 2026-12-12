@@ -1,375 +1,491 @@
-// Nonith Rao · portfolio
-// (the .js class that turns these behaviours on is added by an inline script in the page head)
-
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const canHover = window.matchMedia('(hover: hover)').matches;
-const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
-const navHeight = () => {
-    const nav = document.querySelector('.nav');
-    return nav ? nav.offsetHeight : 64;
-};
-// one scroll handler per feature, each run at most once per frame
-const onScrollFrame = (fn) => {
-    let ticking = false;
-    const run = () => {
-        ticking = false;
-        fn();
-    };
-    const queue = () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(run);
-    };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    return queue;
-};
-
-// --- BACKGROUND LIGHT: a soft glow that follows the pointer with a little lag ---
 (() => {
-    const spot = document.querySelector('.bg-spot');
-    if (!spot || !canHover || reduceMotion) return;
-    let x = window.innerWidth / 2;
-    let y = window.innerHeight / 3;
-    let tx = x;
-    let ty = y;
-    let running = false;
-    const step = () => {
-        x += (tx - x) * 0.12;
-        y += (ty - y) * 0.12;
-        spot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-        if (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) requestAnimationFrame(step);
-        else running = false;
-    };
-    window.addEventListener('pointermove', (e) => {
-        tx = e.clientX;
-        ty = e.clientY;
-        spot.classList.add('on');
-        if (!running) {
-            running = true;
-            requestAnimationFrame(step);
-        }
-    }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', () => spot.classList.remove('on'));
-})();
+  'use strict';
+  const $ = (sel, target = document) => target.querySelector(sel);
+  const $$ = (sel, target = document) => [...target.querySelectorAll(sel)];
+  const root = document.documentElement;
+  const projects = window.studioWork;
+  const byId = new Map(projects.map(project => [project.id, project]));
+  const icon = name => '<svg class="i i-' + name + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  function label(button, text) {
+    button.setAttribute('aria-label', text);
+    button.title = text;
+  }
 
-// --- READING PROGRESS: the thin line under the top bar ---
-(() => {
-    const bar = document.querySelector('.progress i');
-    if (!bar) return;
-    const update = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max, 0, 1) : 0})`;
-    };
-    onScrollFrame(update)();
-})();
+  const clock = $('#clock');
+  const localTime = new Intl.DateTimeFormat('en-IN', {timeZone: 'Asia/Kolkata', hour:'2-digit', minute:'2-digit', hour12:true});
+  function tick() {clock.textContent = localTime.format(new Date()) + ' IST';}
+  tick();
+  setInterval(tick, 15000);
 
-// --- SLIDES: a window with tabs and slides (shared by the pinned SvgForge window and the MOSS store) ---
-const slideshow = (root) => {
-    const slides = [...root.querySelectorAll('.slide')];
-    const tabs = [...root.querySelectorAll('.pin-tab')];
-    const count = root.querySelector('.pin-count');
-    const title = root.querySelector('.pin-title');
-    const text = root.querySelector('.pin-text');
-    const state = { slides, tabs, current: -1 };
-    state.show = (index) => {
-        if (index === state.current) return;
-        state.current = index;
-        slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
-        tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
-        if (count) count.textContent = `${index + 1} / ${slides.length}`;
-        const slide = slides[index];
-        if (title && slide.dataset.title) title.textContent = slide.dataset.title;
-        if (text && slide.dataset.text) text.textContent = slide.dataset.text;
-    };
-    return state;
-};
-
-// Windows that only switch by tab (MOSS store). Arrow keys move between tabs.
-document.querySelectorAll('[data-tabs]').forEach((root) => {
-    const s = slideshow(root);
-    s.tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => s.show(i));
-        tab.addEventListener('keydown', (e) => {
-            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-            e.preventDefault();
-            const next = (s.current + (e.key === 'ArrowRight' ? 1 : -1) + s.slides.length) % s.slides.length;
-            s.show(next);
-            s.tabs[next].focus();
-        });
-    });
-    s.show(0);
-});
-
-// --- PINNED WINDOWS: the window stays in place while the page scrolls, and the slide inside it changes ---
-// Same idea as the SvgForge examples window. When a window is taller than the screen it isn't pinned,
-// and its tabs switch slides on their own.
-document.querySelectorAll('[data-pin]').forEach((track) => {
-    const pin = track.querySelector('.pin');
-    const s = slideshow(track);
-    let pinned = false;
-    track.style.setProperty('--n', s.slides.length);
-
-    // Pin only when the whole window fits under the top bar; centre it in the space below the bar
-    const fit = () => {
-        const bar = navHeight();
-        const height = pin.offsetHeight;
-        const top = Math.round(Math.max(bar + 14, (window.innerHeight - height + bar) / 2));
-        track.style.setProperty('--pin-h', height + 'px');
-        track.style.setProperty('--pin-top', top + 'px');
-        const fits = top + height + 12 <= window.innerHeight;
-        if (fits !== pinned) {
-            pinned = fits;
-            track.classList.toggle('pin-on', pinned);
-        }
-    };
-    const geometry = () => {
-        const box = track.getBoundingClientRect();
-        return { box, range: box.height - pin.offsetHeight, top: parseFloat(getComputedStyle(pin).top) || 0 };
-    };
-    // How far the page has scrolled through the track picks the slide: 0 = just pinned, 1 = about to let go
-    const queue = onScrollFrame(() => {
-        if (!pinned) return;
-        const { box, range, top } = geometry();
-        const progress = range > 0 ? (top - box.top) / range : 0;
-        s.show(clamp(Math.floor(progress * s.slides.length), 0, s.slides.length - 1));
-    });
-    // A tab scrolls to the middle of its slide's stretch while pinned, or just switches when not
-    s.tabs.forEach((tab, i) => tab.addEventListener('click', () => {
-        if (!pinned) {
-            s.show(i);
-            return;
-        }
-        const { box, range, top } = geometry();
-        window.scrollTo({ top: window.scrollY + box.top - top + range * (i + 0.5) / s.slides.length, behavior: 'smooth' });
-    }));
-    const refit = () => {
-        fit();
-        queue();
-    };
-    s.show(0);
-    fit();
-    window.addEventListener('resize', refit);
-    window.addEventListener('load', refit);
-    if (document.fonts) document.fonts.ready.then(refit);
-    queue();
-});
-
-// --- DESIGN PORTFOLIO: scrolling down moves the brands sideways, one at a time ---
-// A brand whose window has [data-inner] (the MOSS website) first scrolls down its own page, then slides on.
-// On phones (or with reduced motion) the track stays a swipe carousel and the arrows step through it.
-(() => {
-    const hs = document.querySelector('[data-hscroll]');
-    if (!hs) return;
-    const pin = hs.querySelector('.h-pin');
-    const track = hs.querySelector('.h-track');
-    const panels = [...hs.querySelectorAll('.panel')];
-    const n = panels.length;
-    const countEl = hs.querySelector('.h-count b');
-    const nameEl = hs.querySelector('.h-name');
-    const bar = hs.querySelector('.h-bar i');
-    const prev = hs.querySelector('.h-prev');
-    const next = hs.querySelector('.h-next');
-    let pinned = false;
-    let active = -1;
-    let preloaded = false;
-
-    // the stretches of scroll: an 'inner' stretch where a window scrolls its page, and a 'move' stretch between brands
-    const inner = panels.map((panel) => {
-        const win = panel.querySelector('[data-inner]');
-        return win ? { view: win.querySelector('.site-view'), page: win.querySelector('.site-page'), dist: 0 } : null;
-    });
-    const segments = [];
-    const restAt = [];                      // where (in stretches) each brand first sits still
-    panels.forEach((panel, i) => {
-        restAt[i] = segments.length;
-        if (inner[i]) segments.push({ kind: 'inner', i });
-        if (i < n - 1) segments.push({ kind: 'move', i });
-    });
-    const total = segments.length;
-    hs.style.setProperty('--n', total + 1);
-
-    // hold still for a moment at both ends of every stretch, ease in between
-    const hold = (t) => {
-        const u = clamp((t - 0.2) / 0.6, 0, 1);
-        return u * u * (3 - 2 * u);
-    };
-    const setInner = (i, amount) => {
-        const w = inner[i];
-        if (!w) return;
-        w.page.style.transform = amount ? `translate3d(0, ${(-amount * w.dist).toFixed(1)}px, 0)` : '';
-        w.page.style.setProperty('--t', amount.toFixed(3));   // drives the feature grid's fade-in
-    };
-    const setActive = (index, progress) => {
-        if (index !== active) {
-            active = index;
-            if (countEl) countEl.textContent = String(index + 1).padStart(2, '0');
-            if (nameEl) nameEl.textContent = panels[index].dataset.name || '';
-            panels.forEach((panel, k) => panel.classList.toggle('is-active', k === index));
-            if (prev) prev.disabled = index === 0;
-            if (next) next.disabled = index === n - 1;
-        }
-        if (bar) bar.style.transform = `scaleX(${progress.toFixed(4)})`;
-    };
-    // shrink a brand card a little if it is taller than the space it has on a short screen
-    const fitPanels = () => {
-        panels.forEach((panel) => {
-            const card = panel.querySelector('.panel-card');
-            card.style.setProperty('--fit', '1');
-            if (!pinned) return;
-            const style = getComputedStyle(panel);
-            const room = panel.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-            const need = card.offsetHeight;
-            if (need > room) card.style.setProperty('--fit', (room / need).toFixed(3));
-        });
-        inner.forEach((w) => {
-            if (w) w.dist = pinned ? Math.max(0, w.page.offsetHeight - w.view.clientHeight) : 0;
-        });
-    };
-    const mode = () => {
-        const should = window.innerWidth > 760 && window.innerHeight >= 520 && !reduceMotion;
-        if (should !== pinned) {
-            pinned = should;
-            hs.classList.toggle('h-on', pinned);
-            track.style.transform = '';
-            track.scrollLeft = 0;
-            inner.forEach((w, i) => setInner(i, 0));
-        }
-        fitPanels();
-    };
-    const geometry = () => {
-        const box = hs.getBoundingClientRect();
-        return { box, range: box.height - pin.offsetHeight };
-    };
-    const update = () => {
-        if (!preloaded && hs.getBoundingClientRect().top < window.innerHeight * 2) {
-            // load the brands that are still off to the side, so they are ready when they slide in
-            preloaded = true;
-            track.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
-        }
-        if (pinned) {
-            const { box, range } = geometry();
-            const progress = range > 0 ? clamp((navHeight() - box.top) / range, 0, 1) : 0;
-            const s = progress * total;
-            const k = Math.min(total - 1, Math.floor(s));
-            const t = s - k;
-            const seg = segments[k];
-            const x = seg.kind === 'move' ? seg.i + hold(t) : seg.i;
-            track.style.transform = `translate3d(${(-x * 100).toFixed(3)}%, 0, 0)`;
-            inner.forEach((w, i) => {
-                if (!w) return;
-                const own = segments.findIndex((g) => g.kind === 'inner' && g.i === i);
-                setInner(i, k > own ? 1 : k < own ? 0 : hold(t));
-            });
-            setActive(Math.round(x), progress);
-        } else {
-            const max = track.scrollWidth - track.clientWidth;
-            const progress = max > 0 ? clamp(track.scrollLeft / max, 0, 1) : 0;
-            setActive(Math.round(progress * (n - 1)), progress);
-        }
-    };
-    const queue = onScrollFrame(update);
-    const go = (index) => {
-        const i = clamp(index, 0, n - 1);
-        if (pinned) {
-            const { box, range } = geometry();
-            window.scrollTo({ top: window.scrollY + box.top - navHeight() + range * (restAt[i] / total) + 1, behavior: 'smooth' });
-        } else {
-            track.scrollTo({ left: panels[i].offsetLeft - (track.clientWidth - panels[i].offsetWidth) / 2, behavior: 'smooth' });
-        }
-    };
-    if (prev) prev.addEventListener('click', () => go(active - 1));
-    if (next) next.addEventListener('click', () => go(active + 1));
-    // keyboard users: tabbing into a brand brings it into view
-    hs.addEventListener('focusin', (e) => {
-        const i = panels.findIndex((panel) => panel.contains(e.target));
-        if (i >= 0 && i !== active) go(i);
-    });
-    track.addEventListener('scroll', queue, { passive: true });
-    const refresh = () => {
-        mode();
-        queue();
-    };
-    window.addEventListener('resize', refresh);
-    window.addEventListener('load', refresh);
-    if (document.fonts) document.fonts.ready.then(refresh);
-    track.querySelectorAll('img').forEach((img) => {
-        if (!img.complete) img.addEventListener('load', () => { if (pinned) { fitPanels(); queue(); } }, { once: true });
-    });
-    refresh();
-})();
-
-// --- MOTION POSTER: hover to play with a mouse, tap to play or stop on touch screens ---
-document.querySelectorAll('.motion-preview').forEach((container) => {
-    const video = container.querySelector('.preview-video');
-    const stop = () => {
-        video.pause();
-        video.currentTime = 0;
-        container.classList.remove('playing');
-    };
-    if (canHover) {
-        container.addEventListener('mouseenter', () => video.play().catch(() => {}));
-        container.addEventListener('mouseleave', stop);
-    } else {
-        container.addEventListener('click', () => {
-            if (video.paused) {
-                container.classList.add('playing');
-                video.play().catch(() => {});
-            } else {
-                stop();
-            }
-        });
+  const menu = $('#menu'), nav = $('#nav');
+  function toggleMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    label(menu, open ? 'Close navigation' : 'Open navigation');
+    nav.classList.toggle('open', open);
+  }
+  menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) toggleMenu(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('.site-head')) toggleMenu(false);
+  });
+  const sections = $$('#nav a[href^="#"]').map(el => [el, $(el.hash)]);
+  function scrollSpy() {
+    const current = sections.filter(([link, section]) => {
+      if (link.hash === '#about' && innerWidth > 860 && location.hash !== '#about') return false;
+      return section.getBoundingClientRect().top <= 132;
+    }).pop();
+    for (const pair of sections) {
+      if (current === pair && $('#contact').getBoundingClientRect().top > innerHeight * .55) pair[0].setAttribute('aria-current', 'location');
+      else pair[0].removeAttribute('aria-current');
     }
-});
+  }
+  window.addEventListener('scroll', scrollSpy, {passive:true});
+  window.addEventListener('hashchange', scrollSpy);
+  scrollSpy();
 
-// --- FADE IN ON SCROLL ---
-if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('in');
-            revealObserver.unobserve(entry.target);
-        });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-} else {
-    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
-}
+  const sky = $('#sky');
+  sky.addEventListener('click', () => {
+    const goDark = root.dataset.sky === 'sunset';
+    root.dataset.sky = goDark ? 'night' : 'sunset';
+    label(sky, goDark ? 'Switch to sunset' : 'Switch to moonlight');
+  });
 
-// --- TOP BAR: mark the section in view ---
-const navLinks = [...document.querySelectorAll('.nav-links a')];
-if (navLinks.length && 'IntersectionObserver' in window) {
-    const mark = (id) => navLinks.forEach((link) => {
-        if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-    });
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) mark(entry.target.id);
-        });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main > section').forEach((section) => sectionObserver.observe(section));
-}
-
-// --- SVGFORGE COLOURS: while the SvgForge case study is on screen, the page takes on SvgForge's own light look ---
-(() => {
-    const sf = document.getElementById('svgforge');
-    if (!sf || !('IntersectionObserver' in window)) return;
-    const chat = document.getElementById('svgforge-chat');
-    let caseVisible = false;
-    let chatVisible = false;
-    function applyTheme() {
-        document.body.classList.toggle('sf-mode', caseVisible && !chatVisible);
-        document.body.classList.toggle('chat-mode', chatVisible);
-    }
+  // Only the skyline changes. Both city scenes share the same desk and clock.
+  const cycle = $('#cycle'), citySwitch = $('#city-switch');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let rotation;
+  let heroInView = true;
+  function changeCity() {
+    const toBangalore = root.dataset.city !== 'bangalore';
+    root.dataset.city = toBangalore ? 'bangalore' : 'hyderabad';
+    $('#city-name').textContent = toBangalore ? 'Bangalore' : 'Hyderabad';
+    citySwitch.title = toBangalore ? 'Show Hyderabad' : 'Show Bangalore';
+  }
+  function scheduleCity() {
+    clearInterval(rotation);
+    cycle.dataset.paused = String(paused);
+    label(cycle, paused ? 'Resume city rotation' : 'Pause city rotation');
+    if (!paused && !document.hidden && heroInView) rotation = setInterval(changeCity, 3000);
+  }
+  cycle.addEventListener('click', () => {paused = !paused; scheduleCity();});
+  citySwitch.addEventListener('click', () => {changeCity(); scheduleCity();});
+  motion.addEventListener('change', () => {paused = motion.matches; scheduleCity();});
+  document.addEventListener('visibilitychange', scheduleCity);
+  if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-        caseVisible = entry.isIntersecting;
-        applyTheme();
-    }, { rootMargin: '-40% 0px -40% 0px' }).observe(sf);
-    if (chat) {
-        new IntersectionObserver(([entry]) => {
-            chatVisible = entry.isIntersecting;
-            applyTheme();
-        }).observe(chat);
+      if (heroInView === entry.isIntersecting) return;
+      heroInView = entry.isIntersecting;
+      scheduleCity();
+    }).observe($('#hero'));
+  }
+  scheduleCity();
+  const music = $('#music'), sound = $('#sound');
+  music.volume = .25;
+  function soundState() {
+    sound.setAttribute('aria-pressed', String(!music.paused));
+    label(sound, music.paused ? 'Play music' : 'Pause music');
+  }
+  music.addEventListener('play', soundState);
+  music.addEventListener('pause', soundState);
+  sound.addEventListener('click', async () => {
+    if (!music.paused) music.pause();
+    else {try {await music.play();} catch {label(sound, 'Audio unavailable. Try again');}}
+  });
+  const cat = $('#cat');
+  cat.addEventListener('click', () => {
+    cat.classList.remove('loved');
+    void cat.offsetWidth;
+    cat.classList.add('loved');
+  });
+  cat.addEventListener('animationend', () => cat.classList.remove('loved'));
+  let copyTimeout;
+  $('#copy').addEventListener('click', async () => {
+    const email = $('.email-line a');
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      $('#copy-msg').textContent = 'Email copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(email);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      $('#copy-msg').textContent = 'Email selected. Copy to clipboard.';
     }
+    clearTimeout(copyTimeout);
+    copyTimeout = setTimeout(() => {$('#copy-msg').textContent = '';}, 3200);
+  });
+
+  // The desktop folders drive both the monitor and the matching full gallery.
+  const files = $$('.folder');
+  const formats = $$('[data-size]');
+  const screenArt = $('#project-screen');
+  const objects = $$('.object');
+  const previews = new Map(projects.map(project => [project.id, project.slides.filter(slide => slide.preview)]));
+  // Warm the small WebP previews as the desk approaches. The gallery keeps
+  // the full-resolution files for zooming.
+  if ('IntersectionObserver' in window) {
+    const warm = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      warm.disconnect();
+      for (const slides of previews.values()) {
+        for (const slide of slides) {
+          const preview = new Image();
+          preview.fetchPriority = 'low';
+          preview.src = slide.preview;
+        }
+      }
+    }, {rootMargin:'240px'});
+    warm.observe($('#projects'));
+  }
+  let selected = 0, activeObject = 0;
+  function count(index, items) {return String(index + 1).padStart(2,'0') + ' / ' + String(items.length).padStart(2,'0');}
+  function img(src, alt = '') {
+    const image = new Image();
+    image.alt = alt;
+    image.src = src;
+    return image;
+  }
+  function setFormat(size) {
+    const all = size === 'all';
+    formats.forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.size === size)));
+    const samples = byId.get('svgforge').slides.slice(-5);
+    screenArt.className = all ? 'spread' : 'one-size';
+    $('#dimensions').textContent = all ? '' : samples[Number(size)].caption.split('· ').pop();
+    const ids = all ? [0,3,2] : [Number(size)];
+    screenArt.replaceChildren(...ids.map(id => img(samples[id].src, samples[id].alt)));
+  }
+  // The gallery keeps the animated Hacktoberfest piece next to the original.
+  // On the TV, show the four posters together and the other four as a second set.
+  const posterSets = [[0,1,2,4], [5,6,7,3]];
+  const posterBoard = $('#poster-board'), setButtons = $$('#poster-sets button');
+  function showPosterSet(set) {
+    const slides = byId.get('visuals').slides;
+    setButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(set === i)));
+    posterBoard.classList.toggle('banners', set === 1);
+    posterBoard.replaceChildren(...posterSets[set].map(index => {
+      const slide = slides[index];
+      const button = document.createElement('button');
+      button.type = 'button';
+      label(button, 'Open ' + slide.caption);
+      button.append(img(slide.video ? slides[2].preview : slide.preview, slide.alt));
+      if (slide.video) button.className = 'motion-preview';
+      button.addEventListener('click', () => {
+        lastFocus = button;
+        go('visuals', index);
+      });
+      return button;
+    }));
+  }
+  setButtons.forEach((button, index) => button.addEventListener('click', () => showPosterSet(index)));
+  function chooseFile(index) {
+    selected = (index + projects.length) % projects.length;
+    const current = projects[selected];
+    const sf = current.id === 'svgforge';
+    files.forEach(btn => btn.setAttribute('aria-pressed',String(current.id === btn.dataset.file)));
+    $('#work-number').textContent = count(selected, projects);
+    $('#active-work').textContent = current.title;
+    const posters = current.id === 'visuals';
+    $('#work-desc').textContent = posters
+      ? 'Four posters, two banners, a flyer and an animation. Pick any piece on the TV for a closer look.'
+      : current.description;
+    $('#formats').hidden = !sf;
+    $('.desktop').classList.toggle('wide-tv', posters);
+    $('#poster-sets').hidden = posterBoard.hidden = !posters;
+    $('a.monitor').hidden = posters;
+    $('a.monitor').setAttribute('aria-label','Open ' + current.title + ' gallery');
+    $('.read-case span').textContent = posters ? 'View all ' + current.slides.length + ' pieces' : 'Open project';
+    for (const el of $$('.desktop [data-project]')) {
+      el.dataset.project = current.id;
+      el.setAttribute('href','#' + current.id);
+    }
+    const live = $('#work-live');
+    live.hidden = !current.links.length;
+    if (current.links.length) live.href = current.links[0].url;
+    if (posters) showPosterSet(0);
+    else if (sf) setFormat('all');
+    else {
+      screenArt.className = 'show-' + current.id;
+      screenArt.replaceChildren(...previews.get(current.id).map(slide => img(slide.preview, slide.alt)));
+    }
+  }
+  // Each folder owns a stretch of the page. Native scrolling handles touch,
+  // trackpads, keyboard navigation and the transition out of the last folder.
+  const track = $('#projects'), stage = $('.exhibit'), header = $('.site-head');
+  const tour = matchMedia('(min-height:550px) and (prefers-reduced-motion:no-preference), (min-width:600px) and (min-height:350px) and (prefers-reduced-motion:no-preference)');
+  const folderBar = $('.folders');
+  let start = 0, step = 0, frame = 0, pinned = false, progress = 0;
+  function syncWork() {
+    frame = 0;
+    if (!step || $('#project').open) return;
+    progress = (window.scrollY - start) / step;
+    const wasPinned = pinned;
+    pinned = progress >= 0 && progress < projects.length;
+    const index = Math.min(projects.length - 1, Math.max(0, Math.floor(progress)));
+    if (pinned || wasPinned || index !== selected) {
+      folderBar.style.setProperty('--progress', Math.max(0, Math.min(1, progress / projects.length)));
+    }
+    if (index !== selected) chooseFile(index);
+  }
+  function followScroll() {
+    if (!frame) frame = requestAnimationFrame(syncWork);
+  }
+  function measureWork() {
+    track.classList.toggle('tour', tour.matches && CSS.supports('width', '1cqh'));
+    const top = track.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+    const stride = track.classList.contains('tour') ? (track.offsetHeight - stage.offsetHeight) / projects.length : 0;
+    if (pinned && stride > 0 && (start !== top || step !== stride) && !$('#project').open) {
+      window.scrollTo({top:top + progress * stride, behavior:'instant'});
+    }
+    start = top;
+    step = stride;
+    if (!step) pinned = false;
+    syncWork();
+  }
+  function selectFile(index) {
+    chooseFile(index);
+    if (step) {
+      window.scrollTo({top:start + (selected + .5) * step, behavior:'instant'});
+      syncWork();
+    }
+  }
+  track.style.setProperty('--files', projects.length);
+  chooseFile(0);
+  measureWork();
+  window.addEventListener('scroll', followScroll, {passive:true});
+  window.addEventListener('pageshow', measureWork);
+  tour.addEventListener('change', measureWork);
+  const geometry = new ResizeObserver(measureWork);
+  [header, $('#hero'), track, stage].forEach(el => geometry.observe(el));
+  files.forEach(button => button.addEventListener('click', () => selectFile(projects.indexOf(byId.get(button.dataset.file)))));
+  formats.forEach(btn => btn.addEventListener('click', () => {
+    setFormat(btn.dataset.size);
+    if (!step && screenArt.getBoundingClientRect().top < 64) $('.display-set').scrollIntoView({block:'start'});
+  }));
+  $('.work-prev').addEventListener('click', () => selectFile(selected-1));
+  $('.work-next').addEventListener('click', () => selectFile(selected+1));
+  function pickObject(index) {
+    activeObject = (index + objects.length) % objects.length;
+    const name = objects[activeObject].dataset.object;
+    objects.forEach((btn,i) => btn.setAttribute('aria-pressed',String(i === activeObject)));
+    $$('[data-note]').forEach(note => {note.hidden = note.dataset.note !== name;});
+    $('#lab-number').textContent = count(activeObject, objects);
+  }
+  objects.forEach((button,i) => button.addEventListener('click', () => pickObject(i)));
+  $('.lab-prev').addEventListener('click', () => pickObject(activeObject-1));
+  $('.lab-next').addEventListener('click', () => pickObject(activeObject+1));
+  for (const [items, select, columns] of [[files,selectFile,0],[objects,pickObject,3]]) {
+    items.forEach((button,i) => button.addEventListener('keydown', e => {
+      const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
+      if (!step) return;
+      e.preventDefault();
+      select(i+step);
+      items[(i+step+items.length)%items.length].focus({preventScroll:true});
+    }));
+  }
+
+  // Project links have stable fragments, including the original SvgForge demo link.
+  const modal = $('#project'), pane = $('.case-body'), gallery = $('.gallery');
+  const thumbs = $('#thumbnails'), media = $('#media'), zoom = $('#expand');
+  const nextCase = $('#next-case');
+  let current, item = 0, lastFocus;
+  const magnify = $('#magnify');
+  function closeUp(on) {
+    if (!modal.classList.contains('zoomed')) on = false;
+    media.classList.toggle('close-up', on);
+    label(magnify, on ? 'Fit to screen' : 'Zoom in');
+    if (on) {
+      const image = $('img',media);
+      if (!image?.naturalWidth) return closeUp(false);
+      const factor = Math.min(media.clientWidth / image.naturalWidth, media.clientHeight / image.naturalHeight);
+      const large = Math.max(innerWidth < 630 ? 2.5 : 1.8, Math.min(4, media.clientHeight / (image.naturalHeight * factor)));
+      image.style.width = Math.round(factor * large * image.naturalWidth) + 'px';
+      image.style.height = Math.round(factor * large * image.naturalHeight) + 'px';
+      media.scrollLeft = (media.scrollWidth - media.clientWidth) / 2;
+      media.scrollTop = (media.scrollHeight - media.clientHeight) / 2;
+      media.tabIndex = 0;
+      media.focus({preventScroll:true});
+    } else {
+      const image = $('img',media);
+      if (image) { image.style.removeProperty('width'); image.style.removeProperty('height'); }
+      media.removeAttribute('tabindex');
+    }
+  }
+  magnify.addEventListener('click', () => closeUp(!media.classList.contains('close-up')));
+  function setZoom(active) {
+    closeUp(false);
+    magnify.hidden = !active;
+    modal.classList.toggle('zoomed', active);
+    label(zoom, active ? 'Return to project' : 'Enlarge image');
+    if (active) pane.scrollTop = 0;
+  }
+  function switchSlide(index) {
+    closeUp(false);
+    const slides = current.slides;
+    item = (index + slides.length) % slides.length;
+    const data = slides[item];
+    const visual = document.createElement(data.video ? 'video' : 'img');
+    if (data.video) {
+      setZoom(false);
+      visual.controls = true;
+      visual.playsInline = true;
+      visual.preload = 'none';
+      visual.poster = 'assets/poster4.jpg';
+      visual.setAttribute('aria-label', data.alt);
+    } else {
+      visual.alt = data.alt;
+      visual.addEventListener('click', () => {
+        if (media.classList.contains('close-up')) closeUp(false);
+        else zoom.click();
+      });
+    }
+    visual.src = data.src;
+    media.replaceChildren(visual);
+    zoom.hidden = !!data.video;
+    $('#fraction').textContent = String(item + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+    $('#legend').textContent = data.caption;
+    const options = $$('button',thumbs);
+    options.forEach((btn,i) => btn.setAttribute('aria-pressed',String(i === item)));
+    const thumb = options[item];
+    thumbs.scrollLeft = thumb.offsetLeft - thumbs.offsetLeft - (thumbs.clientWidth-thumb.clientWidth)/2;
+  }
+  function renderStory(data) {
+    const left = document.createElement('div');
+    left.innerHTML = '<p class="role-label"></p><p class="story-lead"></p><div class="story-links"></div>';
+    $('.role-label',left).textContent = data.role;
+    $('.story-lead',left).textContent = data.description;
+    for (const link of data.links) {
+      const a = document.createElement('a');
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'text-link';
+      a.textContent = link.label;
+      a.insertAdjacentHTML('beforeend',icon('out'));
+      $('.story-links',left).append(a);
+    }
+    $('#story').replaceChildren(left, ...data.story.map(part => {
+      const block = document.createElement('div');
+      const title = document.createElement('h3'), text = document.createElement('p');
+      title.textContent = part.title;
+      text.textContent = part.text;
+      block.append(title,text);
+      return block;
+    }));
+  }
+  function show(data, demo = false) {
+    current = data;
+    setZoom(false);
+    $('#project-name').textContent = data.title;
+    $('#demo').hidden = data.id !== 'svgforge';
+    renderStory(data);
+    thumbs.replaceChildren(...data.slides.map((slide, i) => {
+      const btn = document.createElement('button');
+      label(btn, 'Slide ' + (i+1) + ' · ' + slide.caption);
+      if (slide.video) btn.textContent = '▶';
+      else {
+        const image = new Image();
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = 'assets/studio/thumbs/' + data.id + '-' + i + '.webp';
+        btn.append(image);
+      }
+      btn.addEventListener('click', () => switchSlide(i));
+      return btn;
+    }));
+    const next = projects[(projects.indexOf(data) + 1) % projects.length];
+    $('strong',nextCase).textContent = next.title;
+    nextCase.dataset.id = next.id;
+    if (!modal.open) modal.showModal();
+    $('#close').focus({preventScroll:true});
+    pane.scrollTop = 0;
+    switchSlide(history.state?.studio && Number.isInteger(history.state.slide) ? history.state.slide : 0);
+    if (demo) requestAnimationFrame(() => $('#demo').scrollIntoView({block:'start'}));
+  }
+  function route() {
+    const id = location.hash.slice(1);
+    const experiment = objects.findIndex(button => button.dataset.object === id);
+    if (experiment !== -1) {
+      pickObject(experiment);
+      $('#ai-tools').scrollIntoView();
+    }
+    const data = byId.get(id === 'svgforge-chat' ? 'svgforge' : id);
+    if (data) {
+      if (!step && projects[selected].id !== data.id) chooseFile(projects.indexOf(data));
+      show(data,id === 'svgforge-chat');
+    }
+    else {
+      if (modal.open) modal.close();
+      const target = document.getElementById(id);
+      if (target?.tagName === 'DETAILS') target.open = true;
+    }
+  }
+  function go(id, slide = 0) {
+    const state = {studio:true, slide};
+    history[modal.open && history.state?.studio ? 'replaceState' : 'pushState'](state,'','#'+id);
+    route();
+  }
+  function dismiss() {
+    if (history.state?.studio) history.back();
+    else {
+      history.replaceState(null,'',location.pathname+location.search+'#projects');
+      modal.close();
+      if (step) selectFile(projects.indexOf(current));
+      else track.scrollIntoView();
+    }
+  }
+  for (const link of $$('[data-project]')) link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    lastFocus = link;
+    go(link.dataset.project);
+  });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', () => { if (modal.open && !history.state?.studio) modal.close(); });
+  $('#next').addEventListener('click', () => switchSlide(item+1));
+  $('#prev').addEventListener('click', () => switchSlide(item-1));
+  nextCase.addEventListener('click', () => go(nextCase.dataset.id));
+  zoom.addEventListener('click', () => {setZoom(!modal.classList.contains('zoomed'));zoom.focus({preventScroll:true});});
+  $('#close').addEventListener('click', dismiss);
+  modal.addEventListener('cancel', event => {
+    event.preventDefault();
+    if (modal.classList.contains('zoomed')) setZoom(false);
+    else dismiss();
+  });
+  modal.addEventListener('close', () => {
+    media.replaceChildren();
+    syncWork();
+    lastFocus?.focus({preventScroll:true});
+  });
+  modal.addEventListener('click', event => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dismiss();
+  });
+  document.addEventListener('keydown',event => {
+    if (!modal.open) {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {toggleMenu(false);menu.focus();}
+      return;
+    }
+    if (media.classList.contains('close-up') || event.target.tagName === 'VIDEO' || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      switchSlide(item + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  let swipeStart;
+  gallery.addEventListener('touchstart', event => {
+    swipeStart = !media.classList.contains('close-up') && event.touches.length === 1 && event.target.matches('#media img') ? event.touches[0] : null;
+  },{passive:true});
+  gallery.addEventListener('touchend', event => {
+    if (!swipeStart || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+    const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)*2) switchSlide(item + (dx<0 ? 1 : -1));
+    swipeStart = null;
+  },{passive:true});
+  route();
 })();

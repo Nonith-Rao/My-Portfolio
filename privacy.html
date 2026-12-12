@@ -5,25 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy — Nonith Rao</title>
   <meta name="description" content="How this portfolio uses basic visit analytics.">
+  <link rel="icon" href="assets/studio/tabby.svg" type="image/svg+xml">
   <style>
+    @font-face {font-family:Manrope;src:url(assets/studio/manrope-latin-wght-normal.woff2) format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+    h1,h2 {letter-spacing:-.04em}
+    h1 {color:#fff5e6}
+    .return {display:inline-flex; align-items:center; gap:11px; font-weight:700; color:#ffb580; text-decoration:none}
+    .return:hover {text-decoration:underline}
+    .scene {display:block;width:100%;margin-top:46px;border-radius:8px}
+    .updated {font-family:ui-monospace,monospace}
+
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #141414; color: #ededed; font: 17px/1.7 system-ui, sans-serif; }
+    body { margin: 0; background: #100f1c; color: #fff5e6; font: 500 16px/1.75 Manrope, system-ui, sans-serif; }
     main { max-width: 760px; margin: 0 auto; padding: 52px 24px 80px; }
     a { color: #ffad6b; text-underline-offset: 4px; }
     a:focus-visible { outline: 2px solid #ffad6b; outline-offset: 5px; }
     h1 { line-height: 1.15; font-size: clamp(2.3rem, 7vw, 3.4rem); margin: 36px 0 16px; }
     h2 { font-size: 1.2rem; margin-top: 32px; }
-    p, li { color: #c9c9c9; }
+    p, li { color: #d1cce2; }
     .updated { font-size: 14px; }
   </style>
 </head>
 <body>
 <main>
-  <a href="/">← Back to portfolio</a>
+  <a class="return" href="index.html"><img src="assets/studio/tabby.svg" width="38" alt="">Back to portfolio</a>
   <h1>Privacy &amp; visit analytics</h1>
-  <p class="updated">Updated 15 November 2026</p>
+  <p class="updated">Updated 12 December 2026</p>
   <p>I use basic visit analytics to understand whether people open this portfolio, including links shared with job applications.</p>
+  <h2>Résumé chat</h2>
+  <p>Ask Nonith uses my résumé and portfolio to answer questions in your browser. The chat sends me no messages and stores no transcript. Close and reopen it on this page to continue, or clear the chat to start over. If you choose an email link, your mail app opens and you decide what to send.</p>
   <h2>What a visit records</h2>
   <p>A visit record contains the time, page viewed, portfolio label, an optional application reference from the link, an approximate city, region and country, and a random ID for that event. The reference helps distinguish links shared with different applications; it does not identify who opened one.</p>
   <p>Location is estimated from network information supplied by Vercel. It may be missing or inaccurate, especially with VPNs or company networks. This site does not request GPS access or collect precise coordinates.</p>
@@ -35,7 +46,8 @@
   <p>Hosting providers may separately process request information, including IP addresses, in their own systems. Some portfolio pages load Google Fonts or embedded Figma content, which can also receive network information when loaded. Their privacy practices apply to those requests.</p>
   <h2>Contact</h2>
   <p>For privacy questions, email <a href="mailto:nonithrao@icloud.com">nonithrao@icloud.com</a>.</p>
+<img class="scene" src="assets/studio/last-train.svg" alt="">
 </main>
-<script src="/visits.js" defer></script>
+<script src="visits.js" defer></script>
 </body>
 </html>
